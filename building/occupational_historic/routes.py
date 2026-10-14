@@ -3,6 +3,7 @@ from typing import List
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
+from building.auth.user.employee.permissions import require_permission
 from building.occupational_historic.model import HistoricResponse, HistoricApartmentResponse, HistoricModel
 from building.occupational_historic.service import HistoricService
 from utils.database import get_database
@@ -25,5 +26,6 @@ async def create(model: HistoricModel, service: HistoricService = Depends(get_se
 
 
 @historic_router.patch('/update/{created_at}', response_model=HistoricResponse, status_code=status.HTTP_200_OK)
-async def update(created_at: str, model: HistoricModel, service: HistoricService = Depends(get_service)) -> HistoricResponse:
+async def update(created_at: str, model: HistoricModel, service: HistoricService = Depends(get_service),
+                 current_user=Depends(require_permission('MEMBER:UPDATE'))) -> HistoricResponse:
     return service.update(created_at, model)

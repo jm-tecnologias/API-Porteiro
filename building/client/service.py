@@ -3,7 +3,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from building.client.dao import ClientDAO
-from building.client.model import ClientResponse, ClientModel
+from building.client.model import ClientResponse, ClientModel, ClientWithMembersResponse
 from building.database.schemas.client_schema import ClientSchema
 
 
@@ -30,7 +30,7 @@ class ClientService:
             self.dao.rollback()
             raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail='Data Structure Not Valid!')
 
-    def update(self, client_id: int, client_data: ClientModel) -> ClientResponse:
+    def update(self, client_id: int, client_data: ClientModel) -> ClientWithMembersResponse:
         client = self.dao.find_by_id(client_id)
         if not client:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='Client Not Found!')
@@ -44,7 +44,7 @@ class ClientService:
             raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                                 detail='Was Not Possible To Update Data!')
 
-    def list_all(self) -> list[ClientResponse]:
+    def list_all(self) -> list[ClientWithMembersResponse]:
         return self.dao.find_all()
 
 # from utils.database import SessionLocal
