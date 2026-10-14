@@ -16,16 +16,18 @@ def get_service(database: Session = Depends(get_database)) -> HistoricService:
 
 
 @historic_router.get('/list-all', response_model=list[HistoricApartmentResponse], status_code=status.HTTP_200_OK)
-async def get_historic(service: HistoricService = Depends(get_service)) -> list[HistoricApartmentResponse]:
+async def get_historic(service: HistoricService = Depends(get_service),
+                       current_user=Depends(require_permission('HISTORIC:READ'))) -> list[HistoricApartmentResponse]:
     return service.list_all()
 
 
 @historic_router.post('/register', response_model=HistoricResponse, status_code=status.HTTP_201_CREATED)
-async def create(model: HistoricModel, service: HistoricService = Depends(get_service)) -> HistoricResponse:
+async def create(model: HistoricModel, service: HistoricService = Depends(get_service),
+                 current_user=Depends(require_permission('HISTORIC:CREATE'))) -> HistoricResponse:
     return service.create(model)
 
 
 @historic_router.patch('/update/{created_at}', response_model=HistoricResponse, status_code=status.HTTP_200_OK)
 async def update(created_at: str, model: HistoricModel, service: HistoricService = Depends(get_service),
-                 current_user=Depends(require_permission('MEMBER:UPDATE'))) -> HistoricResponse:
+                 current_user=Depends(require_permission('HISTORIC:UPDATE'))) -> HistoricResponse:
     return service.update(created_at, model)
