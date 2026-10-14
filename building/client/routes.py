@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
+from building.auth.user.employee.permissions import require_permission
 from building.client.model import ClientResponse, ClientModel
 from building.client.service import ClientService
 from utils.database import get_database
@@ -13,15 +14,18 @@ def get_service(database: Session = Depends(get_database)) -> ClientService:
 
 
 @client_router.post('/register', response_model=ClientResponse, status_code=status.HTTP_201_CREATED)
-async def create(model: ClientModel, service: ClientService = Depends(get_service)) -> ClientResponse:
+async def create(model: ClientModel, service: ClientService = Depends(get_service),
+                 current_user=Depends(require_permission('CLIENT:CREATE'))) -> ClientResponse:
     return service.create(model)
 
 
 @client_router.patch('/update/{client_id}', response_model=ClientResponse, status_code=status.HTTP_200_OK)
-async def update(client_id: int, model: ClientModel, service: ClientService = Depends(get_service)) -> ClientResponse:
+async def update(client_id: int, model: ClientModel, service: ClientService = Depends(get_service),
+                 current_user=Depends(require_permission('CLIENT:UPDATE'))) -> ClientResponse:
     return service.update(client_id, model)
 
 
 @client_router.get('/list-all', response_model=list[ClientResponse], status_code=status.HTTP_200_OK)
-async def get_clients(service: ClientService = Depends(get_service)) -> list[ClientResponse]:
+async def get_clients(service: ClientService = Depends(get_service),
+                      current_user=Depends(require_permission('CLIENT:READ'))) -> list[ClientResponse]:
     return service.list_all()
