@@ -5,7 +5,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from building.apartment.model import ApartmentResponse
-from building.barcode_service import BarcodeService
+from building.qrcode_service import QRCodeService
 from building.client.member.model import MemberResponse
 from building.client.member.visitor.VisitorMemberApartmentResponse import VisitorMemberApartmentResponse, \
     VisitorMemberResponse
