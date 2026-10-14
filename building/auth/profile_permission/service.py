@@ -31,8 +31,8 @@ class ProfilePermissionService:
 # try:
 #     service = ProfilePermissionService(database)
 #     data = ProfilePermissionModel(
-#         profile_id=1,
-#         permission_id=6,
+#         profile_id=4,
+#         permission_id=54,
 #     )
 #     service.create(data)
 #
