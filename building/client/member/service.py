@@ -2,7 +2,7 @@ from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 from building.apartment.model import ApartmentResponse
-from building.barcode_service import BarcodeService
+from building.qrcode_service import QRCodeService
 from building.client.member.MemberApartmentResponse import MemberApartmentResponse
 from building.client.member.dao import MemberDAO
 from building.client.member.model import MemberResponse, MemberModel
@@ -29,12 +29,12 @@ class MemberService:
             email=model.email,
             client_relationship=model.client_relationship,
             description=model.description,
-            profile_pic_url=model.profile_pic_url
+            profile_pic_url='/media/member/user/profileImages/6050714.png'
         )
         try:
             new_member = self.dao.create(new)
             if new_member:
-                BarcodeService.generate_barcode('M', new_member.token)
+                QRCodeService.generate_qrcode('M', new_member.token)
             return new_member
 
         except SQLAlchemyError:
