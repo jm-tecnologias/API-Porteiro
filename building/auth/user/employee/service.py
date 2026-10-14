@@ -89,14 +89,13 @@ class UserEmployeeService:
 # try:
 #     service = UserEmployeeService(database)
 #     data = UserEmployeeModel(
-#         username="Admin",
+#         username="MANAGER",
 #         password="Informatico@12",
-#         description="Test User",
-#         employee_id=1,
-#         # profile_id=2,
+#         description="Responsavel pelas gestao do edificio, pesssoal, registos de cliente e membros assim como gestao de relatorios",
+#         employee_id=2,
 #         status=True
 #     )
 #     user = service.create(data)
-#     print(service.get_user_login('Admin', 'Informatico@12'))
+#     # print(service.get_user_login('Admin', 'Informatico@12'))
 # finally:
 #     database.close()
