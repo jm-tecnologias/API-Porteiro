@@ -1,7 +1,7 @@
 from fastapi import HTTPException, status
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
-from building.barcode_service import BarcodeService
+from building.qrcode_service import QRCodeService
 from client.member.visitor.dao import VisitorDAO
 from client.member.visitor.model import VisitorResponse, VisitorModel
 from building.database.schemas import VisitorSchema
@@ -24,7 +24,7 @@ class VisitorService:
         try:
             new_visitor = self.dao.create(new)
             if new_visitor:
-                BarcodeService.generate_barcode('V', new_visitor.token)
+                QRCodeService.generate_qrcode('V', new_visitor.token)
             return new_visitor
 
         except SQLAlchemyError:
