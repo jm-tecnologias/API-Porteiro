@@ -2,11 +2,11 @@ import qrcode as qr
 from pathlib import Path
 
 
-class BarcodeService:
+class QRCodeService:
     BARCODE_DIR = Path("media/qrcodes")
 
     @classmethod
-    def generate_barcode(cls, id_owner: str, model_token: str) -> tuple[str, str]:
+    def generate_qrcode(cls, id_owner: str, model_token: str) -> tuple[str, str]:
         # id_owner
         # M - Member
         # V - Visitor
@@ -26,5 +26,6 @@ class BarcodeService:
             code,
             f"media/qrcodes/{code}.png"
         )
+
 
 
