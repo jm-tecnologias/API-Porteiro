@@ -3,8 +3,7 @@ from pathlib import Path
 
 
 class BarcodeService:
-
-    BARCODE_DIR = Path("media/barcodes")
+    BARCODE_DIR = Path("media/qrcodes")
 
     @classmethod
     def generate_barcode(cls, id_owner: str, model_token: str) -> tuple[str, str]:
@@ -25,5 +24,7 @@ class BarcodeService:
 
         return (
             code,
-            f"media/barcodes/{code}.png"
+            f"media/qrcodes/{code}.png"
         )
+
+

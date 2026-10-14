@@ -8,7 +8,7 @@ from utils.auth_service import AuthService
 class UserMemberService:
     def __init__(self, database: Session):
         self.dao = UserMemberDAO(database)
-        self.auth_helper = AuthService(database=database, model=UserMemberDAO)
+        self.auth_helper = AuthService(database=database, dao_class=UserMemberDAO)
 
     def get_user_login(self, username: str, password: str) -> TokenResponse:
         user = self.dao.find_by_username(username)

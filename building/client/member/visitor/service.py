@@ -32,7 +32,7 @@ class VisitorService:
                 description=vi.description,
                 id=vi.id,
                 token=vi.token,
-                barcode_url=(url_req.rstrip('/') + f"/media/barcodes/V{token}.png"),
+                barcode_url=(url_req.rstrip('/') + f"/media/qrcodes/V{vi.token}.png"),
                 created_at=vi.created_at,
                 updated_at=vi.updated_at,
                 visitor_check_historic=vi.visitor_check_historic
@@ -72,7 +72,7 @@ class VisitorService:
             )
         )
 
-    def list_all(self) -> list[VisitorMemberResponse]:
+    def list_all(self, url_req: str) -> list[VisitorMemberResponse]:
         data = self.dao.list_all()
         lista = []
         for vi, me in data:
@@ -88,7 +88,7 @@ class VisitorService:
                         description=vi.description,
                         id=vi.id,
                         token=vi.token,
-                        # barcode_url=(url_req.rstrip('/') + f"/media/barcodes/V-{vi.id:013d}.png"),
+                        barcode_url=(url_req.rstrip('/') + f"/media/qrcodes/V{vi.token}.png"),
                         created_at=vi.created_at,
                         updated_at=vi.updated_at,
                         # visitor_check_historic=vi.visitor_check_historic

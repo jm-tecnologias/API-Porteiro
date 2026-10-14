@@ -71,9 +71,9 @@ class MemberService:
                 client_relationship=me.client_relationship,
                 description=me.description,
                 status=me.status,
-                profile_pic_url=me.profile_pic_url,
+                profile_pic_url=url_req.rstrip('/') + me.profile_pic_url,
                 # barcode_url
-                barcode_url=(url_req.rstrip('/') + f"/media/barcodes/M{me.token}.png"),
+                barcode_url=(url_req.rstrip('/') + f"/media/qrcodes/M{me.token}.png"),
                 id=me.id,
                 token=me.token,
                 created_at=me.created_at,

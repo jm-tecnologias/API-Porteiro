@@ -25,5 +25,5 @@ async def get_visitor(token: str, req: Request,
 
 
 @admin_visitor_router.get('/list-all', response_model=list[VisitorMemberResponse], status_code=status.HTTP_200_OK)
-async def list_all_visitors(service: VisitorService = Depends(get_service)) -> list[VisitorMemberResponse]:
-    return service.list_all()
+async def list_all_visitors(req: Request, service: VisitorService = Depends(get_service)) -> list[VisitorMemberResponse]:
+    return service.list_all(str(req.base_url))
