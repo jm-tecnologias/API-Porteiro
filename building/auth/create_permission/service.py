@@ -38,8 +38,8 @@ class PermissionService:
 # try:
 #     service = PermissionService(database)
 #     data = PermissionModel(
-#         module="VISITOR",
-#         action="DELETE",
+#         module="CONTACT",
+#         action="CREATE",
 #     )
 #     user = service.create(data)
 #     # print(service.has_permission(1, 'VISITOR_CHECK_IN_OUT:CREATE'))
