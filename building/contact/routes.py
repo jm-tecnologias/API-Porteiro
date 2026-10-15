@@ -1,5 +1,7 @@
 from fastapi import APIRouter, Depends, status, Query
 from sqlalchemy.orm import Session
+
+from building.auth.user.employee.permissions import require_permission
 from building.contact.model import ContactResponse, ContactModel
 from building.contact.service import ContactService
 from utils.database import get_database
@@ -16,16 +18,19 @@ def get_contact_service(database: Session = Depends(get_database)) -> ContactSer
 async def get_all(build_id: int, status: bool = None,
                   skip: int = Query(default=0, ge=0),
                   limit: int = Query(default=100, ge=1, le=500),
-                  service: ContactService = Depends(get_contact_service)) -> list[ContactResponse]:
+                  service: ContactService = Depends(get_contact_service),
+                  current_user=Depends(require_permission('CONTACT:READ'))) -> list[ContactResponse]:
     return service.find_all(building_id=build_id, skip=skip, limit=limit, status=status)
 
 
 @contact_router.post('/register', response_model=ContactResponse, status_code=status.HTTP_201_CREATED)
-async def create(contact: ContactModel, service: ContactService = Depends(get_contact_service)) -> ContactResponse:
+async def create(contact: ContactModel, service: ContactService = Depends(get_contact_service),
+                 current_user=Depends(require_permission('CONTACT:CREATE'))) -> ContactResponse:
     return service.create(contact)
 
 
 @contact_router.patch('/update/{contact_id}', response_model=ContactResponse, status_code=status.HTTP_201_CREATED)
 async def update(contact_id: int, contact: ContactModel,
-                 service: ContactService = Depends(get_contact_service)) -> ContactResponse:
+                 service: ContactService = Depends(get_contact_service),
+                 current_user=Depends(require_permission('CONTACT:UPDATE'))) -> ContactResponse:
     return service.update(contact_id=contact_id, contact_data=contact)

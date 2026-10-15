@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, status, Request
 from sqlalchemy.orm import Session
 
+from building.auth.user.employee.permissions import require_permission
 from building.client.member.visitor.VisitorMemberApartmentResponse import VisitorMemberApartmentResponse, \
     VisitorMemberResponse
 from building.client.member.visitor.model import VisitorResponse, VisitorModel
@@ -20,10 +21,12 @@ def get_service(database: Session = Depends(get_database)) -> VisitorService:
 @admin_visitor_router.get('/get/{token}', response_model=VisitorMemberApartmentResponse,
                           status_code=status.HTTP_200_OK)
 async def get_visitor(token: str, req: Request,
-                      service: VisitorService = Depends(get_service)) -> VisitorMemberApartmentResponse:
+                      service: VisitorService = Depends(get_service),
+                      current_user=Depends(require_permission('VISITOR:READ'))) -> VisitorMemberApartmentResponse:
     return service.scan_visitor(token, str(req.base_url))
 
 
 @admin_visitor_router.get('/list-all', response_model=list[VisitorMemberResponse], status_code=status.HTTP_200_OK)
-async def list_all_visitors(req: Request, service: VisitorService = Depends(get_service)) -> list[VisitorMemberResponse]:
+async def list_all_visitors(req: Request, service: VisitorService = Depends(get_service),
+                            current_user=Depends(require_permission('VISITOR:READ'))) -> list[VisitorMemberResponse]:
     return service.list_all(str(req.base_url))

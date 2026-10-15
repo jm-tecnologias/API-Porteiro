@@ -26,5 +26,6 @@ async def update(client_id: int, model: ClientModel, service: ClientService = De
 
 
 @client_router.get('/list-all', response_model=list[ClientWithMembersResponse], status_code=status.HTTP_200_OK)
-async def get_clients(service: ClientService = Depends(get_service)) -> list[ClientWithMembersResponse]:
+async def get_clients(service: ClientService = Depends(get_service),
+                      current_user=Depends(require_permission('CLIENT:READ'))) -> list[ClientWithMembersResponse]:
     return service.list_all()
