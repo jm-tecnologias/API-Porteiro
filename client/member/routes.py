@@ -1,12 +1,15 @@
 from pathlib import Path
 from uuid import uuid4
-from fastapi import APIRouter, Depends, status, Request, UploadFile, File, HTTPException
+from fastapi import APIRouter, Depends, status, Request, UploadFile, File, HTTPException, Header
 from fastapi.responses import JSONResponse
+from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 
+from building.auth.user.employee.dependency import security
 from client.member.MemberDashboardResponse import DashboardResponse
 from client.member.model import MemberModel, MemberResponse
 from client.member.service import MemberService
+from utils.apiConfig import API_CONFIG
 from utils.database import get_database
 
 member_router = APIRouter(prefix='/client/member', tags=['Buildings', 'Clients', 'Members'])
@@ -16,10 +19,11 @@ def get_service(database: Session = Depends(get_database)) -> MemberService:
     return MemberService(database)
 
 
-@member_router.get('/dashboard/get/{token}', response_model=DashboardResponse, status_code=status.HTTP_200_OK)
-async def get_dashboard_data(token: str, req: Request,
+@member_router.get('/dashboard/get', response_model=DashboardResponse, status_code=status.HTTP_200_OK)
+async def get_dashboard_data(credentials: HTTPAuthorizationCredentials = Depends(security),
                              service: MemberService = Depends(get_service)) -> DashboardResponse:
-    return service.populate_dashboard(token, str(req.base_url))
+    token = credentials.credentials
+    return service.populate_dashboard(token)
 
 
 @member_router.patch('/update/profile/{token}', response_model=MemberResponse, status_code=status.HTTP_200_OK)
@@ -93,7 +97,8 @@ async def upload_image(request: Request, file: UploadFile = File(...)):
             "filename": filename,
             "url": relative_url,
             "absolute_url": (
-                f"{str(request.base_url).rstrip('/')}"
+                f"{API_CONFIG['BASE_URL']}"
+                # f"{str(request.base_url).rstrip('/')}"
                 f"{relative_url}"
             ),
         }

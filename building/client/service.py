@@ -1,4 +1,5 @@
 from fastapi import HTTPException, status
+from pip._vendor.rich import print
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
@@ -52,19 +53,20 @@ class ClientService:
 # database = SessionLocal()
 # try:
 #     service = ClientService(database)
-#     data = ClientModel(
-#         user_id=15,
-#         surname="Mula Jr",
-#         description="Primeiro Cliente: actualizado",
-#         num_members=3,
-#         building_id=1,
-#         status=True
-#     )
-#     user = service.create(data)
-#
-#     # clients = service.list_all()
-#     # for client in clients:
-#     #     print(client.description)
-#     # service.update(1, data)
+    # data = ClientModel(
+    #     user_id=15,
+    #     surname="Mula Jr",
+    #     description="Primeiro Cliente: actualizado",
+    #     num_members=3,
+    #     building_id=1,
+    #     status=True
+    # )
+    # user = service.create(data)
+
+    # clients = service.list_all()
+    # for client in clients:
+    #     for member in client.members:
+    #         print(member.profile_pic_url)
+    # service.update(1, data)
 # finally:
 #     database.close()

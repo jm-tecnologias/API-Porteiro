@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, status, Request
+from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
 from building.auth.user.employee.permissions import require_permission
@@ -30,7 +30,7 @@ async def update(member_id: int, model: MemberModel, service: MemberService = De
 # get member for portaria
 # ==============================
 @admin_member_router.get('/get/{token}', response_model=MemberApartmentResponse, status_code=status.HTTP_200_OK)
-async def get_member(token: str, req: Request,
+async def get_member(token: str,
                      service: MemberService = Depends(get_service),
                      current_user=Depends(require_permission('MEMBER:READ'))) -> MemberApartmentResponse:
-    return service.scan_member(token, str(req.base_url))
+    return service.scan_member(token)

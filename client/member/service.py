@@ -10,6 +10,7 @@ from building.model import BuildingResponse
 from client.auth.user.client.dao import UserMemberDAO
 from client.member.dao import MemberDAO
 from client.member.model import MemberModel, MemberResponse
+from utils.apiConfig import API_CONFIG
 from utils.auth_service import AuthService
 
 
@@ -18,7 +19,7 @@ class MemberService:
         self.dao = MemberDAO(database)
         self.auth_helper = AuthService(database=database, dao_class=UserMemberDAO)
 
-    def populate_dashboard(self, user_id: str, url_req: str) -> DashboardResponse:
+    def populate_dashboard(self, user_id: str) -> DashboardResponse:
         logged_user = self.auth_helper.verify_token(user_id)
         # Tratamento de erro se o login nao existir
         data = self.dao.load_dashboard(logged_user.id)
@@ -42,8 +43,8 @@ class MemberService:
                 description=member.description,
                 status=member.status,
                 visitors=member.visitors,
-                profile_pic_url=url_req.rstrip('/') + member.profile_pic_url,
-                barcode_url=(url_req.rstrip('/') + f"/media/qrcodes/M{member.token}.png")
+                profile_pic_url=API_CONFIG['BASE_URL'] + member.profile_pic_url,
+                barcode_url=(API_CONFIG['BASE_URL'] + f"/media/qrcodes/M{member.token}.png")
             ),
             apartment=ApartmentResponse(
                 id=apartment.id,

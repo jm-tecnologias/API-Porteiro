@@ -7,6 +7,7 @@ from building.client.member.MemberApartmentResponse import MemberApartmentRespon
 from building.client.member.dao import MemberDAO
 from building.client.member.model import MemberResponse, MemberModel
 from building.database.schemas import MemberSchema
+from utils.apiConfig import API_CONFIG
 
 
 class MemberService:
@@ -55,7 +56,7 @@ class MemberService:
             raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                                 detail='Was Not Possible To Update Data!')
 
-    def scan_member(self, token: str, url_req: str) -> MemberApartmentResponse:
+    def scan_member(self, token: str) -> MemberApartmentResponse:
         data = self.dao.find_member(token)
         me, ap = data
         return MemberApartmentResponse(
@@ -71,9 +72,9 @@ class MemberService:
                 client_relationship=me.client_relationship,
                 description=me.description,
                 status=me.status,
-                profile_pic_url=url_req.rstrip('/') + me.profile_pic_url,
+                profile_pic_url=API_CONFIG['BASE_URL'] + me.profile_pic_url,
                 # barcode_url
-                barcode_url=(url_req.rstrip('/') + f"/media/qrcodes/M{me.token}.png"),
+                barcode_url=(API_CONFIG['BASE_URL'] + f"/media/qrcodes/M{me.token}.png"),
                 id=me.id,
                 token=me.token,
                 created_at=me.created_at,
