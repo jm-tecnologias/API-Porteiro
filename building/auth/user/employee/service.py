@@ -82,20 +82,20 @@ class UserEmployeeService:
 
 
 
-# from utils.database import SessionLocal
+# from building.database.database import SessionLocal
 # from building.database import models
 #
 # database = SessionLocal()
 # try:
 #     service = UserEmployeeService(database)
 #     data = UserEmployeeModel(
-#         username="MANAGER",
+#         username="gatekeeper",
 #         password="Informatico@12",
 #         description="Responsavel pelas gestao do edificio, pesssoal, registos de cliente e membros assim como gestao de relatorios",
 #         employee_id=2,
 #         status=True
 #     )
-#     user = service.create(data)
-#     # print(service.get_user_login('Admin', 'Informatico@12'))
+#     # user = service.create(data)
+#     print(service.get_user_login('gatekeeper', 'Informatico@12'))
 # finally:
 #     database.close()

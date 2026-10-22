@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from building.address.model import AddressResponse, AddressModel
 from building.address.service import AddressService
 from building.auth.user.employee.permissions import require_permission
-from utils.database import get_database
+from building.database.database import get_database
 
 address_router = APIRouter(prefix='/building/address', tags=['Buildings', 'Address'])
 

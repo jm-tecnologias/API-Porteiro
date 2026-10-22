@@ -2,9 +2,10 @@
 from fastapi import Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from utils.database import get_database
+
 from building.auth.create_permission.service import PermissionService
 from building.auth.user.employee.dependency import get_current_user
+from building.database.database import get_database
 
 
 def require_permission(permission_code: str):

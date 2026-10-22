@@ -3,7 +3,7 @@ from datetime import datetime
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from utils.baseDao import BaseDAO
+from building.database.baseDao import BaseDAO
 from building.database.schemas.depart_employee_schema import DepartmentEmployeeSchema
 
 

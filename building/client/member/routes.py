@@ -5,7 +5,7 @@ from building.auth.user.employee.permissions import require_permission
 from building.client.member.MemberApartmentResponse import MemberApartmentResponse
 from building.client.member.model import MemberResponse, MemberModel
 from building.client.member.service import MemberService
-from utils.database import get_database
+from building.database.database import get_database
 
 admin_member_router = APIRouter(prefix='/building/clients/members', tags=['Buildings', 'Clients', 'Members'])
 

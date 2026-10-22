@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from building.auth.user.employee.permissions import require_permission
 from building.rh.department.model import DepartmentResponse, DepartmentModel
 from building.rh.department.service import DepartmentService
-from utils.database import get_database
+from building.database.database import get_database
 
 department_router = APIRouter(prefix='/building/rh/department', tags=['Buildings', 'RH', 'Departments'])
 

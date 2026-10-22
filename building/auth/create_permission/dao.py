@@ -1,7 +1,8 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+
+from building.database.baseDao import BaseDAO
 from building.database.schemas import PermissionSchema, ProfilePermissionSchema, UserProfileEmployeeSchema
-from utils.baseDao import BaseDAO
 
 
 class PermissionDAO(BaseDAO[PermissionSchema]):

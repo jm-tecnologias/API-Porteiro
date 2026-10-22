@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from building.auth.user.employee.permissions import require_permission
 from building.check_in_out.visitor.model import VisitorCheckInOutResponse, VisitorCheckInOutModel
 from building.check_in_out.visitor.service import VisitorCheckInOutService
-from utils.database import get_database
+from building.database.database import get_database
 
 admin_visitor_checkInOut_router = APIRouter(prefix='/building/check-in-out/visitor',
                                             tags=['Building', 'Visitor-Check In-Out'])

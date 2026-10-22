@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from client.auth.user.client.model import TokenResponse, UserMemberModel
 from client.auth.user.client.service import UserMemberService
-from utils.database import get_database
+from building.database.database import get_database
 
 user_router = APIRouter(prefix='/client/auth/user', tags=['Authentication', 'login'])
 

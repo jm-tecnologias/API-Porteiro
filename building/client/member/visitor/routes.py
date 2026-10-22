@@ -6,7 +6,7 @@ from building.client.member.visitor.VisitorMemberApartmentResponse import Visito
     VisitorMemberResponse
 from building.client.member.visitor.model import VisitorResponse, VisitorModel
 from building.client.member.visitor.service import VisitorService
-from utils.database import get_database
+from building.database.database import get_database
 
 admin_visitor_router = APIRouter(prefix='/building/visitors', tags=['Buildings', 'Visitors'])
 

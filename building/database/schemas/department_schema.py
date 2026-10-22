@@ -11,7 +11,7 @@ class DepartmentSchema(Base):
     name = Column("name", String(50), nullable=False)
     description = Column("description", String(1000), nullable=True)
     building_id = Column("building_id", Integer, ForeignKey("building.id"), nullable=False)
-    status = Column("status", Boolean, nullable=False, default=True)
+    is_active = Column("is_active", Boolean, nullable=False, default=True)
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
     building = relationship(

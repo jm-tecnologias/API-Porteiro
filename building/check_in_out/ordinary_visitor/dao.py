@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 
 from building.database.schemas import OrdinaryVisitorSchema
-from utils.baseDao import BaseDAO
+from building.database.baseDao import BaseDAO
 
 
 class OrdinaryVisitorDAO(BaseDAO[OrdinaryVisitorSchema]):

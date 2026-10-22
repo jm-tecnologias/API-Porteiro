@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from building.rh.department_employee.model import DepEmpResponse, DepEmpModel
 from building.rh.department_employee.service import DepEmpService
-from utils.database import get_database
+from building.database.database import get_database
 
 depemp_router = APIRouter(prefix='/building/rh/employee-in-department', tags=['Buildings', 'RH', 'Employees',
                                                                               'Departments'])

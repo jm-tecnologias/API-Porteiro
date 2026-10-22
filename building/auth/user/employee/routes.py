@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from building.auth.user.employee.model import UserEmployeeModel, ModelLogin, UserEmployee, LoginTokenResponse
 from building.auth.user.employee.service import UserEmployeeService
-from utils.database import get_database
+from building.database.database import get_database
 
 employee_user_router = APIRouter(prefix='/building/auth/user/employee', tags=['Authentication', 'Login'])
 

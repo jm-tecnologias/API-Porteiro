@@ -2,7 +2,7 @@ from fastapi import Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 
-from utils.database import get_database
+from building.database.database import get_database
 from utils.auth_service import AuthService
 from building.auth.user.employee.dao import UserEmployeeDAO
 

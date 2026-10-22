@@ -2,7 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from building.database.schemas.department_schema import DepartmentSchema
-from utils.baseDao import BaseDAO
+from building.database.baseDao import BaseDAO
 
 
 class DepartmentDAO(BaseDAO[DepartmentSchema]):

@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 
 from building.database.schemas import VisitorSchema
-from utils.baseDao import BaseDAO
+from building.database.baseDao import BaseDAO
 from typing import TypeVar
 T = TypeVar("T")
 

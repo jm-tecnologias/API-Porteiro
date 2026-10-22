@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from building.auth.user.employee.permissions import require_permission
 from building.occupational_historic.model import HistoricResponse, HistoricApartmentResponse, HistoricModel
 from building.occupational_historic.service import HistoricService
-from utils.database import get_database
+from building.database.database import get_database
 
 historic_router = APIRouter(prefix='/building/client/historic', tags=['Buildings', 'Clients', 'Histories'])
 

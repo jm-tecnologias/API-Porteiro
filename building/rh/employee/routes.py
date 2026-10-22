@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from building.auth.user.employee.permissions import require_permission
 from building.rh.employee.model import EmployeeResponse, EmployeeModel
 from building.rh.employee.service import EmployeeService
-from utils.database import get_database
+from building.database.database import get_database
 
 employee_router = APIRouter(prefix='/building/rh/employee', tags=['Buildings', 'RH', 'Employees'])
 

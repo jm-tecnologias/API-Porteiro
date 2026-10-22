@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from building.auth.user.employee.permissions import require_permission
 from building.contact.model import ContactResponse, ContactModel
 from building.contact.service import ContactService
-from utils.database import get_database
+from building.database.database import get_database
 
 contact_router = APIRouter(prefix='/building/contact', tags=['Buildings', 'Contacts'])
 

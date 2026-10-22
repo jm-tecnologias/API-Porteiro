@@ -10,7 +10,7 @@ from client.member.MemberDashboardResponse import DashboardResponse
 from client.member.model import MemberModel, MemberResponse
 from client.member.service import MemberService
 from utils.apiConfig import API_CONFIG
-from utils.database import get_database
+from building.database.database import get_database
 
 member_router = APIRouter(prefix='/client/member', tags=['Buildings', 'Clients', 'Members'])
 

@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 from client.member.visitor.model import VisitorResponse, VisitorModel
 from client.member.visitor.service import VisitorService
-from utils.database import get_database
+from building.database.database import get_database
 
 visitor_router = APIRouter(prefix='/client/member/visitor', tags=['Buildings', 'Visitors'])
 

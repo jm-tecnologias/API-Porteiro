@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from building.auth.user.employee.permissions import require_permission
 from building.client.model import ClientResponse, ClientModel, ClientWithMembersResponse
 from building.client.service import ClientService
-from utils.database import get_database
+from building.database.database import get_database
 
 client_router = APIRouter(prefix='/building/clients', tags=['Buildings', 'Clients'])
 

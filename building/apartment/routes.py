@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from building.apartment.model import ApartmentResponse, ApartmentModel
 from building.apartment.service import ApartmentService
 from building.auth.user.employee.permissions import require_permission
-from utils.database import get_database
+from building.database.database import get_database
 
 apartment_router = APIRouter(prefix='/building/apartment', tags=['Buildings', 'Apartments'])
 

@@ -8,7 +8,6 @@ DATABASE_URL = (
     "mysql+pymysql://building_user:senhateste12@localhost:3306/building"
 )
 
-
 engine = create_engine(
     DATABASE_URL,
     echo=True,

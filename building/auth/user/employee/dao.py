@@ -1,8 +1,8 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from building.database.baseDao import BaseDAO
 from building.database.schemas.employee_user_schema import UserEmployeeSchema
-from utils.baseDao import BaseDAO
 
 
 class UserEmployeeDAO(BaseDAO[UserEmployeeSchema]):
