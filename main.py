@@ -4,6 +4,8 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.cors import CORSMiddleware
 
+from Building_Master.auth.user.employee.routes import teste_user_router
+from Building_Master.database.master_database import get_master_database
 from building.address.routes import address_router
 from building.apartment.routes import apartment_router
 from building.auth.user.employee.routes import employee_user_router
@@ -26,7 +28,8 @@ from client.member.routes import member_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    create_database_tables()
+    # create_database_tables()
+    get_master_database()
     yield
 
 
@@ -73,3 +76,6 @@ app.include_router(historic_router)
 app.include_router(user_router)
 app.include_router(member_router)
 app.include_router(visitor_router)
+
+
+app.include_router(teste_user_router)

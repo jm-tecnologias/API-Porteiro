@@ -6,7 +6,7 @@ from pydantic import BaseModel
 class ProfileModel(BaseModel):
     profile: str | None = None
     description: str | None = None
-    status: bool | None = None
+    is_active: bool | None = None
 
 
 class ProfileResponse(ProfileModel):

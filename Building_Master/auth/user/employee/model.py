@@ -1,3 +1,4 @@
+from __future__ import annotations
 from typing import Optional
 from datetime import date, datetime
 from pydantic import BaseModel, ConfigDict, Field
@@ -48,6 +49,7 @@ class LoginTokenResponse(SchemaBase):
     token_type: str = "bearer"
     user: UserResponse
     employee: EmployeeResponse
+    histories: list[UserHistoryResponse] = Field(default_factory=list)
 
 
 # ============================================================
@@ -59,8 +61,6 @@ class UserHistoryCreate(SchemaBase):
     action: str = Field(min_length=1, max_length=255)
 
 
-class UserHistoryResponse(SchemaBase):
+class UserHistoryResponse(UserHistoryCreate):
     id: int
-    user_id: int
-    action: str
     accessed_at: datetime

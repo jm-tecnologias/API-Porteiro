@@ -1,4 +1,4 @@
-from building.database.base import Base
+from Building_Master.database.base import Base
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, DateTime, Boolean, ForeignKey
 
@@ -9,7 +9,7 @@ class PermissionSchema(Base):
     module = Column("module", String(50), nullable=False)
     action = Column("action", String(50), nullable=False)
     code = Column("code", String(50), nullable=False, unique=True)
-    status = Column("status", Boolean, default=True)
+    is_active = Column("is_active", Boolean, default=True)
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
 

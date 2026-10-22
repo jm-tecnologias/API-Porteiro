@@ -44,19 +44,19 @@ class DepartmentService:
             self.dao.rollback()
             raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='Was Not Possible To Update Data')
 
-    def find_all(self, building_id: int, skip: int, limit: int, state: bool = None) -> list[DepartmentResponse] | None:
+    def find_all(self, building_id: int, skip: int, limit: int) -> list[DepartmentResponse] | None:
         building = self.dao_build.find_by_id(building_id)
         if not building:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='Parent Data Not Found!')
 
         departments = self.dao.list_departments(building_id=building_id, skip=skip, limit=limit)
-        department_list = []
-        for department in departments:
-            if state is not None:
-                if department.status == state:
-                    department_list.append(department)
-        if state is not None:
-            return department_list
+        # department_list = []
+        # for department in departments:
+        #     if state is not None:
+        #         if department.status == state:
+        #             department_list.append(department)
+        # if state is not None:
+        #     return department_list
         return departments
 
 

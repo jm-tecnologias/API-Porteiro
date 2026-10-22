@@ -1,9 +1,10 @@
 from fastapi import HTTPException, status
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
-from building.database.schemas import ProfilePermissionSchema
-from building.auth.profile_permission.dao import ProfilePermissionDAO
-from building.auth.profile_permission.model import ProfilePermissionResponse, ProfilePermissionModel
+
+from Building_Master.auth.profile_permission.dao import ProfilePermissionDAO
+from Building_Master.auth.profile_permission.model import ProfilePermissionModel, ProfilePermissionResponse
+from Building_Master.database.schema.profile_permission_schema import ProfilePermissionSchema
 
 
 class ProfilePermissionService:

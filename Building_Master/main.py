@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
+from Building_Master.auth.user.employee.routes import teste_user_router
 from Building_Master.database.master_database import get_master_database, create_database_tables
 from Building_Master.routes import building_router
 
@@ -32,3 +33,4 @@ def root():
 
 # Rotas Administrativas
 app.include_router(building_router)
+app.include_router(teste_user_router)

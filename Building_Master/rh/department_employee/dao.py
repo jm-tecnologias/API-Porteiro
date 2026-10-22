@@ -3,8 +3,8 @@ from datetime import datetime
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from Building_Master.utils.baseDao import BaseDAO
-from Building_Master.database.schema.depart_employee_schema import DepartmentEmployeeSchema
+from utils.baseDao import BaseDAO
+from Building_Master.database.schema.department_employee_schema import DepartmentEmployeeSchema
 
 
 class DepartmentEmployeeDAO(BaseDAO[DepartmentEmployeeSchema]):

@@ -1,15 +1,15 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
+from Building_Master.database.master_database import get_master_database
 from Building_Master.rh.department_employee.model import DepartmentEmployeeResponse, DepartmentEmployeeCreate, \
     DepartmentEmployeeUpdate
 from Building_Master.rh.department_employee.service import DepartmentEmployeeService
-from building.database.database import get_database
 
 DepartmentEmployee_router = APIRouter(prefix='/building/rh/employee-in-department', tags=['Buildings', 'RH', 'Employees', 'Departments'])
 
 
-def get_service(database: Session = Depends(get_database)) -> DepartmentEmployeeService:
+def get_service(database: Session = Depends(get_master_database)) -> DepartmentEmployeeService:
     return DepartmentEmployeeService(database)
 
 

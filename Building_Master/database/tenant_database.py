@@ -55,10 +55,7 @@ def get_tenant_session_factory(
         return _session_factories[database_name]
 
 
-def get_database(
-    database_name: str = Depends(get_authorized_database_name),
-) -> Generator[Session, None, None]:
-
+def get_slave_database(database_name: str = Depends(get_authorized_database_name)) -> Generator[Session, None, None]:
     factory = get_tenant_session_factory(database_name)
     database = factory()
 

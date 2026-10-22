@@ -2,9 +2,9 @@ from fastapi import HTTPException, status
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from building.auth.create_profile.dao import ProfileDAO
-from building.auth.create_profile.model import ProfileModel, ProfileResponse
-from building.database.schemas.profile_schema import ProfileSchema
+from Building_Master.auth.create_profile.dao import ProfileDAO
+from Building_Master.auth.create_profile.model import ProfileModel, ProfileResponse
+from Building_Master.database.schema.profile_schema import ProfileSchema
 
 
 class ProfileService:
@@ -14,8 +14,7 @@ class ProfileService:
     def create(self, profile: ProfileModel) -> ProfileResponse:
         new = ProfileSchema(
             profile=profile.profile,
-            description=profile.description,
-            status=profile.status
+            description=profile.description
         )
         return self.dao.create(new)
 

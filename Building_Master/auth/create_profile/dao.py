@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 
+from Building_Master.database.schema.profile_schema import ProfileSchema
 from utils.baseDao import BaseDAO
-from building.database.schemas.profile_schema import ProfileSchema
 
 
 class ProfileDAO(BaseDAO[ProfileSchema]):

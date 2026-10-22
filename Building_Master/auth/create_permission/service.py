@@ -2,9 +2,9 @@ from fastapi import HTTPException, status
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from building.database.schemas import PermissionSchema
-from building.auth.create_permission.dao import PermissionDAO
-from building.auth.create_permission.model import PermissionResponse, PermissionModel
+from Building_Master.auth.create_permission.dao import PermissionDAO
+from Building_Master.auth.create_permission.model import PermissionModel, PermissionResponse
+from Building_Master.database.schema.permission_schema import PermissionSchema
 
 
 class PermissionService:

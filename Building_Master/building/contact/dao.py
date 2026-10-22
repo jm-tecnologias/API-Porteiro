@@ -1,7 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from Building_Master.utils.baseDao import BaseDAO
+from utils.baseDao import BaseDAO
 from Building_Master.database.schema.building_schema import ContactSchema
 
 

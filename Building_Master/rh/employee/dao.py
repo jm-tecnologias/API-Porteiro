@@ -2,7 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from Building_Master.database.schema.employee_schema import EmployeeSchema
-from Building_Master.utils.baseDao import BaseDAO
+from utils.baseDao import BaseDAO
 
 
 class EmployeeDAO(BaseDAO[EmployeeSchema]):

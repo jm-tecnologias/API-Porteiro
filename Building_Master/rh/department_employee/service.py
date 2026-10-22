@@ -3,12 +3,12 @@ from fastapi import HTTPException, status
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from Building_Master.database.schema.department_employee_schema import DepartmentEmployeeSchema
 from Building_Master.rh.department.dao import DepartmentDAO
 from Building_Master.rh.department_employee.dao import DepartmentEmployeeDAO
 from Building_Master.rh.department_employee.model import DepartmentEmployeeCreate, DepartmentEmployeeResponse, \
     DepartmentEmployeeUpdate
 from Building_Master.rh.employee.dao import EmployeeDAO
-from building.database.schemas.depart_employee_schema import DepartmentEmployeeSchema
 
 # Falta apenas definir as rotas
 
@@ -36,7 +36,6 @@ class DepartmentEmployeeService:
         new = DepartmentEmployeeSchema(
             department_id=depemp.department_id,
             description=depemp.description,
-            status=depemp.status,
             employee_id=depemp.employee_id,
             position=depemp.position,
             final_date=depemp.final_date,

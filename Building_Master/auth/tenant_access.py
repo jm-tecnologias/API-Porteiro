@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from Building_Master.auth.token_dependencies import get_current_user
 from Building_Master.database.master_database import get_master_database
 
-from Building_Master.database.schema.employee_user_schema import UserSchema
+from Building_Master.database.schema.user_schema import UserSchema
 from Building_Master.database.schema.user_building_schema import UserBuildingsSchema
 from Building_Master.database.schema.building_databases_schema import BuildingDatabasesSchema
 

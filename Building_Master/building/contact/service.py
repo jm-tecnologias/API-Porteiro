@@ -60,15 +60,15 @@ class ContactService:
         except SQLAlchemyError:
             raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='Was Not Possible To Update Data')
 
-    def find_all(self, building_id: int, skip: int, limit: int, status: bool = None) -> list[ContactResponse]:
+    def find_all(self, building_id: int, skip: int, limit: int) -> list[ContactResponse]:
         contacts = self.dao.list_contacts(building_id=building_id, skip=skip, limit=limit)
-        contact_list = []
-        for contact in contacts:
-            if status is not None:
-                if contact.status == status:
-                    contact_list.append(contact)
-        if status is not None:
-            return contact_list
+        # contact_list = []
+        # for contact in contacts:
+        #     if status is not None:
+        #         if contact.status == status:
+        #             contact_list.append(contact)
+        # if status is not None:
+        #     return contact_list
         return contacts
 
 # from utils.database import SessionLocal

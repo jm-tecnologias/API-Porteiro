@@ -2,6 +2,7 @@ from sqlalchemy.orm import relationship
 from Building_Master.database.base import Base
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Boolean
+# from Building_Master.database.schema.building_schema import BuildingSchema
 
 
 class EmployeeSchema(Base):
