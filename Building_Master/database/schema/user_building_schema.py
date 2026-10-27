@@ -1,4 +1,4 @@
-from Building_Master.database.base import Base
+from utils.base import Base
 from datetime import datetime
 from sqlalchemy import Column, Integer, DateTime, ForeignKey, Boolean
 

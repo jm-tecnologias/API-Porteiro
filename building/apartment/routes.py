@@ -4,12 +4,12 @@ from sqlalchemy.orm import Session
 from building.apartment.model import ApartmentResponse, ApartmentModel
 from building.apartment.service import ApartmentService
 from building.auth.user.employee.permissions import require_permission
-from building.database.database import get_database
+from Building_Master.database.tenant_database import get_slave_database
 
 apartment_router = APIRouter(prefix='/building/apartment', tags=['Buildings', 'Apartments'])
 
 
-def get_service(database: Session = Depends(get_database)) -> ApartmentService:
+def get_service(database: Session = Depends(get_slave_database)) -> ApartmentService:
     return ApartmentService(database)
 
 

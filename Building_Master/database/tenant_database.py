@@ -10,6 +10,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import sessionmaker, Session
 
+from utils.base import Base
 from Building_Master.auth.tenant_access import get_authorized_database_name
 
 _engines: dict[str, Engine] = {}
@@ -51,6 +52,8 @@ def get_tenant_session_factory(
                 autoflush=False,
                 expire_on_commit=False,
             )
+            # Call function to create table for each db slave
+            # create_database_tables(Base, engine)
 
         return _session_factories[database_name]
 
@@ -63,3 +66,18 @@ def get_slave_database(database_name: str = Depends(get_authorized_database_name
         yield database
     finally:
         database.close()
+
+
+# def create_database_tables(base, engine) -> None:
+#     """
+#     Importa os modelos e cria as tabelas registadas.
+#     """
+#
+#     print(
+#         "Tabelas registadas:",
+#         list(base.metadata.tables.keys())
+#     )
+#
+#     base.metadata.create_all(bind=engine)
+#
+#     print("Tabelas criadas/verificadas com sucesso.")

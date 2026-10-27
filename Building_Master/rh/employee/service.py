@@ -53,12 +53,11 @@ class EmployeeService:
 
         return employees
 
-# from utils.database import SessionLocal
-# from building.database import models
-# database = SessionLocal()
+# from Building_Master.database.master_database import MasterSessionLocal
+# database = MasterSessionLocal()
 # try:
 #     service = EmployeeService(database)
-#     data = EmployeeModel(
+#     data = EmployeeCreate(
 #         code='S408',
 #         name='Amilcar',
 #         surname="Mula",

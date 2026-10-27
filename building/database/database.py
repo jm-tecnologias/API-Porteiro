@@ -23,7 +23,7 @@ SessionLocal = sessionmaker(
 )
 
 
-def get_database() -> Generator[Session, None, None]:
+def get_slave_database() -> Generator[Session, None, None]:
     database = SessionLocal()
 
     try:

@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 
 from building.database.schemas import VisitorCheckInOutSchema
-from building.database.baseDao import BaseDAO
+from utils.baseDao import BaseDAO
 
 
 class VisitorCheckInOutDAO(BaseDAO[VisitorCheckInOutSchema]):

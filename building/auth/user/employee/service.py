@@ -56,29 +56,32 @@ class UserEmployeeService:
         return LoginTokenResponse(
             access_token=access_token,
             token_type="bearer",
-            user=UserEmployee(
-                userModel=ModelLogin(
-                    id=user.id,
-                    username=user.username,
-                    description=user.description,
-                    employee_id=user.employee_id,
-                    status=user.status,
-                    created_at=user.created_at,
-                    updated_at=user.updated_at
-                ),
-                employeeModel=EmployeeResponse(
-                    id=employee.id,
-                    code=employee.code,
-                    name=employee.name,
-                    surname=employee.surname,
-                    description=employee.description,
-                    building_id=employee.building_id,
-                    status=employee.status,
-                    created_at=employee.created_at,
-                    updated_at=employee.updated_at
-                )
-            )
+            user=user,
+            employeeModel=employee
         )
+        #     user=UserEmployee(
+        #         userModel=ModelLogin(
+        #             id=user.id,
+        #             username=user.username,
+        #             description=user.description,
+        #             employee_id=user.employee_id,
+        #             status=user.status,
+        #             created_at=user.created_at,
+        #             updated_at=user.updated_at
+        #         ),
+        #         employeeModel=EmployeeResponse(
+        #             id=employee.id,
+        #             code=employee.code,
+        #             name=employee.name,
+        #             surname=employee.surname,
+        #             description=employee.description,
+        #             building_id=employee.building_id,
+        #             status=employee.status,
+        #             created_at=employee.created_at,
+        #             updated_at=employee.updated_at
+        #         )
+        #     )
+        # )
 
 
 

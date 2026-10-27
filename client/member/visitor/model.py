@@ -1,8 +1,6 @@
 from datetime import datetime, date, time
 from typing import Optional
-
 from pydantic import BaseModel, ConfigDict, Field
-
 from building.check_in_out.visitor.model import VisitorCheckInOutResponse
 
 
@@ -14,6 +12,7 @@ class VisitorModel(BaseModel):
     visitor_time: Optional[time]
     status: Optional[str] = None
     description: Optional[str] = None
+    barcode_url: Optional[str] = None
 
 
 class VisitorResponse(VisitorModel):

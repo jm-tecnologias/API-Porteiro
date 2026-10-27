@@ -23,7 +23,7 @@ class UserService:
         if not employee:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='Parent Data(Employee) Not Found!')
         if employee:
-            if not employee.status:
+            if not employee.is_active:
                 raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='Employee Is Disable')
 
         new = UserSchema(
@@ -81,20 +81,17 @@ class UserService:
 
 
 
-# from building.database.database import SessionLocal
-# from building.database import models
-#
-# database = SessionLocal()
+# from Building_Master.database.master_database import MasterSessionLocal
+# database = MasterSessionLocal()
 # try:
-#     service = UserEmployeeService(database)
-#     data = UserEmployeeModel(
+#     service = UserService(database)
+#     data = UserCreate(
 #         username="gatekeeper",
 #         password="Informatico@12",
 #         description="Responsavel pelas gestao do edificio, pesssoal, registos de cliente e membros assim como gestao de relatorios",
-#         employee_id=2,
-#         status=True
+#         employee_id=2
 #     )
-#     # user = service.create(data)
-#     print(service.get_user_login('gatekeeper', 'Informatico@12'))
+#     user = service.create(data)
+# #     print(service.get_user_login('gatekeeper', 'Informatico@12'))
 # finally:
 #     database.close()

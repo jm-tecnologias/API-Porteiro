@@ -2,7 +2,8 @@
 from fastapi import Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from Building_Master.auth.token_dependencies import get_current_user
+from Building_Master.auth.dependencies import get_current_user
+# from Building_Master.auth.token_dependencies import get_current_user
 from Building_Master.database.master_database import get_master_database
 
 from Building_Master.database.schema.user_schema import UserSchema
@@ -12,10 +13,10 @@ from Building_Master.database.schema.building_databases_schema import BuildingDa
 
 def get_authorized_database_name(
     master_db: Session = Depends(get_master_database),
-    identity: dict = Depends(get_current_user),
+    identity= Depends(get_current_user),
 ) -> str:
 
-    user_id = identity["user_id"]
+    user_id = identity.id
 
     # 1. Confirmar que o utilizador central existe e está activo.
     user = (

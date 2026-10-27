@@ -11,32 +11,32 @@ class BuildingService:
         # self.database = database
         self.dao = BuildingDAO(database)
 
-    def create(self, build: BuildingModel) -> BuildingResponse:
-        building = self.dao.find_by_name(build.name)
-        if building:
-            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='Building name already exist!')
-
-        new = BuildingSchema(
-            name=build.name,
-            description=build.description
-        )
-        return self.dao.create(new)
-
-    def update(self, build_id: int, build_data: BuildingModel) -> BuildingResponse:
-        building = self.dao.find_by_id(build_id)
-        if not building:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='Data not found!')
-        data = build_data.model_dump(exclude_unset=True)
-        for field, value in data.items():
-            setattr(building, field, value)
-        try:
-            return self.dao.update(building)
-        except SQLAlchemyError:
-            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='Was not possible to update data.')
-
-    def find_all_buildings(self) -> list[BuildingResponse]:
-        buildings = self.dao.find_all()
-        return buildings
+    # def create(self, build: BuildingModel) -> BuildingResponse:
+    #     building = self.dao.find_by_name(build.name)
+    #     if building:
+    #         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='Building name already exist!')
+    #
+    #     new = BuildingSchema(
+    #         name=build.name,
+    #         description=build.description
+    #     )
+    #     return self.dao.create(new)
+    #
+    # def update(self, build_id: int, build_data: BuildingModel) -> BuildingResponse:
+    #     building = self.dao.find_by_id(build_id)
+    #     if not building:
+    #         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='Data not found!')
+    #     data = build_data.model_dump(exclude_unset=True)
+    #     for field, value in data.items():
+    #         setattr(building, field, value)
+    #     try:
+    #         return self.dao.update(building)
+    #     except SQLAlchemyError:
+    #         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='Was not possible to update data.')
+    #
+    # def find_all_buildings(self) -> list[BuildingResponse]:
+    #     buildings = self.dao.find_all()
+    #     return buildings
 
     def get_building(self, building_id: int) -> BuildingResponseMoreDetails:
         return self.dao.find_by_id(building_id)

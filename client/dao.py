@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 
 from building.database.schemas.client_schema import ClientSchema
-from building.database.baseDao import BaseDAO
+from utils.baseDao import BaseDAO
 
 
 class ClientDAO(BaseDAO[ClientSchema]):

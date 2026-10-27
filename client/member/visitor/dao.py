@@ -1,7 +1,8 @@
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from building.database.schemas import VisitorSchema
-from building.database.baseDao import BaseDAO
+from building.database.schemas import VisitorSchema, MemberSchema, ApartmentSchema
+from utils.baseDao import BaseDAO
 from typing import TypeVar
 T = TypeVar("T")
 
@@ -12,3 +13,19 @@ class VisitorDAO(BaseDAO[VisitorSchema]):
             database=database,
             model=VisitorSchema
         )
+
+    def find_visitor(self, token: str) -> T:
+        stmt = (
+            select(VisitorSchema, MemberSchema, ApartmentSchema)
+            .join(MemberSchema, MemberSchema.id == VisitorSchema.member_id)
+            .join(ApartmentSchema, MemberSchema.apartment_id == ApartmentSchema.id)
+            .where(VisitorSchema.token == token))
+        return self.database.execute(stmt).one_or_none()
+
+    def list_all(self) -> list[T]:
+        stmt = (select(VisitorSchema, MemberSchema)
+                .join(MemberSchema, MemberSchema.id == VisitorSchema.member_id)
+                # .order_by(VisitorSchema.id.desc())
+                .order_by(VisitorSchema.updated_at.desc())
+                )
+        return list(self.database.execute(stmt).all())

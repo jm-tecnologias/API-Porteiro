@@ -43,13 +43,11 @@ class BuildingService:
         return self.dao.find_by_id(building_id)
 
 
-# from utils.database import SessionLocal
-# from building.database import models
-# database = SessionLocal()
-# # ========= Create =========
+# from Building_Master.database.master_database import MasterSessionLocal
+# database = MasterSessionLocal()
 # try:
 #     service = BuildingService(database)
-#     data = BuildingModel(
+#     data = BuildingCreate(
 #          name=" Edifício JM",
 #          description="Edifício residencial localizado...",
 #          status=True

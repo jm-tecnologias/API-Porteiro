@@ -2,16 +2,15 @@
 from fastapi import Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-
-from building.auth.create_permission.service import PermissionService
-from building.auth.user.employee.dependency import get_current_user
-from building.database.database import get_database
+from Building_Master.auth.create_permission.service import PermissionService
+from Building_Master.auth.dependencies import get_current_user
+from Building_Master.database.master_database import get_master_database
 
 
 def require_permission(permission_code: str):
     def dependency(
         current_user=Depends(get_current_user),
-        database: Session = Depends(get_database),
+        database: Session = Depends(get_master_database),
     ):
         permission_service = PermissionService(database)
 

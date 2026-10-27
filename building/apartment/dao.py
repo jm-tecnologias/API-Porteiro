@@ -2,7 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from building.database.schemas.apartment_schema import ApartmentSchema
-from building.database.baseDao import BaseDAO
+from utils.baseDao import BaseDAO
 
 
 class ApartmentDAO(BaseDAO[ApartmentSchema]):

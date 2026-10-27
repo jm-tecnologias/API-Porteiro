@@ -72,7 +72,7 @@ class AuthService:
             raise credentials_exception
 
             # Ajusta esta regra se o campo status não for booleano.
-        if not user.status:
+        if not user.is_active:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="Utilizador desactivado."

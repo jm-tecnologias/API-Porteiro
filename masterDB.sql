@@ -3,7 +3,7 @@ CREATE DATABASE master_building CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
 use master_building;
 -- drop USER 'master_building_user'@'localhost';
 CREATE USER 'master_building_user'@'localhost' IDENTIFIED BY 'Informatico12';
-GRANT ALL PRIVILEGES ON master_building.* TO 'master_building_user'@'localhost';
+GRANT ALL PRIVILEGES ON building.* TO 'master_building_user'@'localhost';
 FLUSH PRIVILEGES;
 
 
@@ -171,7 +171,7 @@ show tables;
 CREATE DATABASE building_1 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 use building_1;
 CREATE USER 'salve_building_user'@'localhost' IDENTIFIED BY 'Informatico12';
-GRANT ALL PRIVILEGES ON building_1.* TO 'salve_building_user'@'localhost';
+GRANT ALL PRIVILEGES ON building.* TO 'salve_building_user'@'localhost';
 FLUSH PRIVILEGES;
 
 
