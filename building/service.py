@@ -3,7 +3,6 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from building.dao import BuildingDAO
 from building.model import BuildingModel, BuildingResponse, BuildingResponseMoreDetails
-from building.database.schemas.building_schema import BuildingSchema
 
 
 class BuildingService:

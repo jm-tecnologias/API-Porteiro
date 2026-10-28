@@ -44,6 +44,8 @@ class BuildingService:
 
 
 # from Building_Master.database.master_database import MasterSessionLocal
+# from Building_Master.database import models
+# from building.database import models
 # database = MasterSessionLocal()
 # try:
 #     service = BuildingService(database)
@@ -53,16 +55,7 @@ class BuildingService:
 #          status=True
 #     )
 #     build = service.create(data)
-#     print('Build Created:')
-#     print('ID: ', build.id)
-#     print('Name: ', build.name)
-#     print('Description: ', build.description)
-#     print('Status: ', build.status)
-#     print('Created at: ', build.created_at)
-#     print('Updated at: ', build.updated_at)
-#     print('Contacts: ', build.contacts)
-#     print('__________________________________________________________________')
-#     print(' ')
+#
 # finally:
 #     database.close()
 

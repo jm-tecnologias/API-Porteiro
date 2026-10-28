@@ -1,11 +1,10 @@
 from fastapi import HTTPException, status
-from pip._vendor.rich import print
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from building.client.dao import ClientDAO
-from building.client.model import ClientResponse, ClientModel, ClientWithMembersResponse
-from building.database.schemas.client_schema import ClientSchema
+from client.dao import ClientDAO
+from client.model import ClientResponse, ClientModel, ClientWithMembersResponse
+from client.database.schemas.client_schema import ClientSchema
 
 
 class ClientService:

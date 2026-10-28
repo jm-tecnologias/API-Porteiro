@@ -1,7 +1,8 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from building.database.schemas import MemberSchema, ApartmentSchema
+from building.database.schemas import ApartmentSchema
+from client.database.schemas import MemberSchema
 from utils.baseDao import BaseDAO
 from typing import TypeVar
 T = TypeVar("T")

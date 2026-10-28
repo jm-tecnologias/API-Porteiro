@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from building.database.schemas.client_schema import ClientSchema
+from client.database.schemas.client_schema import ClientSchema
 from utils.baseDao import BaseDAO
 
 

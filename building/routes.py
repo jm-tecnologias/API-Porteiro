@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
-from building.auth.user.employee.permissions import require_permission
+from Building_Master.auth.user.permissions import require_permission
 from building.model import BuildingModel, BuildingResponse, BuildingResponseMoreDetails
 from building.service import BuildingService
 from Building_Master.database.tenant_database import get_slave_database
@@ -34,5 +34,6 @@ def get_build_service(database: Session = Depends(get_slave_database)) -> Buildi
 
 @building_router.get('/get/{building_id}', response_model=BuildingResponseMoreDetails, status_code=status.HTTP_200_OK)
 async def get(building_id: int, service: BuildingService = Depends(get_build_service),
-              current_user=Depends(require_permission('BUILDING:READ'))) -> BuildingResponseMoreDetails:
+              # current_user=Depends(require_permission('BUILDING:READ'))
+              ) -> BuildingResponseMoreDetails:
     return service.get_building(building_id)

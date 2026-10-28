@@ -1,10 +1,13 @@
-from utils.base import Base
+from Building_Master.database.base import Base
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, DateTime, Boolean, ForeignKey
 
 
 class PermissionSchema(Base):
     __tablename__ = "permission"
+    __table_args__ = {
+        "schema": "master_building",
+    }
     id = Column("id", Integer, primary_key=True, index=True)
     module = Column("module", String(50), nullable=False)
     action = Column("action", String(50), nullable=False)

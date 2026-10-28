@@ -3,7 +3,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from building.apartment.model import ApartmentResponse
-from building.client.dao import ClientDAO
+from client.dao import ClientDAO
 from building.database.schemas import HistoricSchema
 from building.occupational_historic.dao import HistoricDAO
 from building.occupational_historic.model import HistoricResponse, HistoricModel, HistoricApartmentResponse

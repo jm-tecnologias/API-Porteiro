@@ -3,10 +3,10 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 from building.apartment.model import ApartmentResponse
 from building.qrcode_service import QRCodeService
-from building.client.member.MemberApartmentResponse import MemberApartmentResponse
-from building.client.member.dao import MemberDAO
-from building.client.member.model import MemberResponse, MemberModel
-from building.database.schemas import MemberSchema
+from client.member.MemberApartmentResponse import MemberApartmentResponse
+from client.member.dao import MemberDAO
+from client.member.model import MemberResponse, MemberModel
+from client.database.schemas import MemberSchema
 from utils.apiConfig import API_CONFIG
 
 

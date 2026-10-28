@@ -5,7 +5,7 @@ from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from building.client.member.model import MemberResponse
+from client.member.model import MemberResponse
 from building.occupational_historic.model import HistoricResponse
 
 

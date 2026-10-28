@@ -1,10 +1,13 @@
-from utils.base import Base
+from Building_Master.database.base import Base
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, DateTime, Boolean
 
 
 class ProfileSchema(Base):
     __tablename__ = "profile"
+    __table_args__ = {
+        "schema": "master_building",
+    }
     id = Column("id", Integer, primary_key=True, index=True)
     profile = Column("profile", String(100), nullable=False)
     description = Column("description", String(1000), nullable=True)

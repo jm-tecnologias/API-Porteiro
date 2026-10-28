@@ -82,6 +82,8 @@ class UserService:
 
 
 # from Building_Master.database.master_database import MasterSessionLocal
+# from Building_Master.database import models
+# from building.database import models
 # database = MasterSessionLocal()
 # try:
 #     service = UserService(database)
@@ -89,7 +91,7 @@ class UserService:
 #         username="gatekeeper",
 #         password="Informatico@12",
 #         description="Responsavel pelas gestao do edificio, pesssoal, registos de cliente e membros assim como gestao de relatorios",
-#         employee_id=2
+#         employee_id=1
 #     )
 #     user = service.create(data)
 # #     print(service.get_user_login('gatekeeper', 'Informatico@12'))

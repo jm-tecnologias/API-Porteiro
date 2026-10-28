@@ -2,7 +2,7 @@ import secrets
 
 from sqlalchemy.orm import relationship
 
-from utils.base import Base
+from client.database.base import Base
 from datetime import datetime, date, time
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Date, Time
 
@@ -26,12 +26,12 @@ class VisitorSchema(Base):
         "MemberSchema",
         back_populates="visitors",
     )
-    visitor_check_historic = relationship(
-        "VisitorCheckInOutSchema",
-        back_populates="visitor",
-        order_by="VisitorCheckInOutSchema.created_at.desc()",
-        cascade="all, delete-orphan",
-    )
+    # visitor_check_historic = relationship(
+    #     "VisitorCheckInOutSchema",
+    #     back_populates="visitor",
+    #     order_by="VisitorCheckInOutSchema.created_at.desc()",
+    #     cascade="all, delete-orphan",
+    # )
 
     def __init__(self, member_id: int, name: str, phone: str,
                  visitor_date: date, visitor_time: time, description: str | None):

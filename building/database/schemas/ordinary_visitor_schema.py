@@ -1,4 +1,4 @@
-from utils.base import Base
+from building.database.base import Base
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Date
 
@@ -6,8 +6,8 @@ from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Date
 class OrdinaryVisitorSchema(Base):
     __tablename__ = 'ordinary_visitor'
     id = Column("id", Integer, primary_key=True, autoincrement=True)
-    member_id = Column("member_id", Integer, ForeignKey("client.id"), nullable=False)
-    user_id = Column("user_id", Integer, ForeignKey("employee_user.id"), nullable=False)
+    member_id = Column("member_id", Integer, nullable=False)
+    user_id = Column("user_id", Integer, nullable=False)
     name = Column("name", String(100), nullable=True)
     phone = Column("phone", String(30), nullable=True)
     # 'Check In','Check Out'

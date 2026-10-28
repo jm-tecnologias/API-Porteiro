@@ -1,6 +1,6 @@
 import secrets
 from sqlalchemy.orm import relationship
-from utils.base import Base
+from client.database.base import Base
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Boolean
 
@@ -8,9 +8,9 @@ from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Boolean
 class MemberSchema(Base):
     __tablename__ = 'member'
     id = Column(Integer, primary_key=True, autoincrement=True)
-    user_id = Column("user_id", Integer, ForeignKey("employee_user.id"), nullable=False)
+    user_id = Column("user_id", Integer, nullable=False)
     client_id = Column("client_id", Integer, ForeignKey("client.id"), nullable=False)
-    apartment_id = Column("apartment_id", Integer, ForeignKey("apartment.id"), nullable=False)
+    apartment_id = Column("apartment_id", Integer, nullable=False)
     doc_id = Column("doc_id", String(25), nullable=False)
     name = Column("name", String(50), nullable=True)
     surname = Column("surname", String(50), nullable=False)
@@ -25,16 +25,16 @@ class MemberSchema(Base):
                    default=lambda: secrets.token_urlsafe(24))
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
-    client = relationship(
-        "ClientSchema",
-        back_populates="members",
-    )
-    checkedStatus = relationship(
-        "MemberCheckInOutSchema",
-        back_populates="member",
-        order_by="MemberCheckInOutSchema.created_at.desc()",
-        cascade="all, delete-orphan",
-    )
+    # client = relationship(
+    #     "ClientSchema",
+    #     back_populates="members",
+    # )
+    # checkedStatus = relationship(
+    #     "MemberCheckInOutSchema",
+    #     back_populates="member",
+    #     order_by="MemberCheckInOutSchema.created_at.desc()",
+    #     cascade="all, delete-orphan",
+    # )
     visitors = relationship(
         "VisitorSchema",
         back_populates="member",

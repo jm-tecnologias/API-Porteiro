@@ -6,12 +6,12 @@ from sqlalchemy.orm import Session
 
 from building.apartment.model import ApartmentResponse
 from building.qrcode_service import QRCodeService
-from building.client.member.model import MemberResponse
-from building.client.member.visitor.VisitorMemberApartmentResponse import VisitorMemberApartmentResponse, \
+from client.member.model import MemberResponse
+from client.member.visitor.VisitorMemberApartmentResponse import VisitorMemberApartmentResponse, \
     VisitorMemberResponse
-from building.client.member.visitor.dao import VisitorDAO
-from building.client.member.visitor.model import VisitorResponse, VisitorModel
-from building.database.schemas import VisitorSchema
+from client.member.visitor.dao import VisitorDAO
+from client.member.visitor.model import VisitorResponse, VisitorModel
+from client.database.schemas import VisitorSchema
 
 
 class VisitorService:

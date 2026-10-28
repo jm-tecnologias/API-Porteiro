@@ -1,12 +1,15 @@
-from utils.base import Base
+from Building_Master.database.base import Base
 from datetime import datetime, date
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Boolean, Date
 
 
 class DepartmentEmployeeSchema(Base):
     __tablename__ = 'department_employee'
-    department_id = Column("department_id", Integer, ForeignKey("department.id"), nullable=False, primary_key=True)
-    employee_id = Column("employee_id", Integer, ForeignKey("employee.id"), nullable=False, primary_key=True)
+    __table_args__ = {
+        "schema": "master_building",
+    }
+    department_id = Column("department_id", Integer, ForeignKey("master_building.department.id"), nullable=False, primary_key=True)
+    employee_id = Column("employee_id", Integer, ForeignKey("master_building.employee.id"), nullable=False, primary_key=True)
     position = Column("position", String(50), nullable=False)
     initial_date = Column("initial_date", Date, nullable=False)
     final_date = Column("final_date", Date, nullable=True)

@@ -1,12 +1,15 @@
-from utils.base import Base
+from Building_Master.database.base import Base
 from datetime import datetime
 from sqlalchemy import Column, Integer, DateTime, ForeignKey, Boolean
 
 
 class UserBuildingsSchema(Base):
     __tablename__ = 'user_buildings'
+    __table_args__ = {
+        "schema": "master_building",
+    }
     user_id = Column(Integer, ForeignKey("user.id"), primary_key=True, nullable=False)
-    building_id = Column(Integer, ForeignKey("building.id"), primary_key=True, nullable=False)
+    building_id = Column(Integer, ForeignKey("master_building.building.id"), primary_key=True, nullable=False)
     is_active = Column("is_active", Boolean, nullable=False, default=True)
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)

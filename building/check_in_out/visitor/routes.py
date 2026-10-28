@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
-from building.auth.user.employee.permissions import require_permission
+from Building_Master.auth.user.permissions import require_permission
 from building.check_in_out.visitor.model import VisitorCheckInOutResponse, VisitorCheckInOutModel
 from building.check_in_out.visitor.service import VisitorCheckInOutService
 from Building_Master.database.tenant_database import get_slave_database
@@ -18,5 +18,6 @@ def get_service(database: Session = Depends(get_slave_database)) -> VisitorCheck
                                       status_code=status.HTTP_201_CREATED)
 async def create(model: VisitorCheckInOutModel,
                  service: VisitorCheckInOutService = Depends(get_service),
-                 current_user=Depends(require_permission('VISITOR_CHECK_IN_OUT:CREATE'))) -> VisitorCheckInOutResponse:
+                 # current_user=Depends(require_permission('VISITOR_CHECK_IN_OUT:CREATE'))
+                 ) -> VisitorCheckInOutResponse:
     return service.create(model)

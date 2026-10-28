@@ -54,6 +54,10 @@ class EmployeeService:
         return employees
 
 # from Building_Master.database.master_database import MasterSessionLocal
+# from Building_Master.database import models
+# from building.database import models
+# from Building_Master.database.schema.building_schema import BuildingSchema
+# from building.database.schemas.apartment_schema import ApartmentSchema
 # database = MasterSessionLocal()
 # try:
 #     service = EmployeeService(database)

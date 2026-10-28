@@ -2,9 +2,9 @@ from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
 from building.auth.user.employee.permissions import require_permission
-from building.client.member.MemberApartmentResponse import MemberApartmentResponse
-from building.client.member.model import MemberResponse, MemberModel
-from building.client.member.service import MemberService
+from client.member.MemberApartmentResponse import MemberApartmentResponse
+from client.member.model import MemberResponse, MemberModel
+from client.member.service import MemberService
 from Building_Master.database.tenant_database import get_slave_database
 
 admin_member_router = APIRouter(prefix='/building/clients/members', tags=['Buildings', 'Clients', 'Members'])

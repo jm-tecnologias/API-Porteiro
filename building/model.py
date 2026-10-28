@@ -3,11 +3,11 @@ from datetime import datetime
 from typing import Optional
 
 from pydantic import BaseModel, Field, ConfigDict
+
+from Building_Master.building.contact.model import ContactResponse
+from Building_Master.rh.department.model import DepartmentResponse
+from Building_Master.rh.employee.model import EmployeeResponse
 from building.apartment.model import ApartmentResponse
-from building.client.model import ClientResponse, ClientWithMembersResponse
-from building.contact.model import ContactResponse
-from building.rh.department.model import DepartmentResponse
-from building.rh.employee.model import EmployeeResponse
 
 
 class BuildingModel(BaseModel):

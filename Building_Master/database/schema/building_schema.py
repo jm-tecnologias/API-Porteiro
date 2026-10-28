@@ -1,11 +1,15 @@
 from sqlalchemy.orm import relationship
-from utils.base import Base
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Boolean
+
+from Building_Master.database.base import Base
 
 
 class BuildingSchema(Base):
     __tablename__ = "building"
+    __table_args__ = {
+        "schema": "master_building",
+    }
     id = Column("id", Integer, primary_key=True, autoincrement=True)
     name = Column("name", String(30), nullable=False)
     description = Column("description", String(1000), nullable=True)
@@ -43,7 +47,7 @@ class ContactSchema(Base):
     phone = Column("phone", String(30), nullable=False, unique=True)
     email = Column("email", String(50), nullable=True)
     website = Column("website", String(100), nullable=True)
-    building_id = Column("building_id", Integer, ForeignKey("building.id"), nullable=False)
+    building_id = Column("building_id", Integer, ForeignKey("master_building.building.id"), nullable=False)
     is_active = Column("is_active", Boolean, nullable=False, default=True)
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
@@ -68,7 +72,7 @@ class AddressSchema(Base):
     nearby_hood = Column("nearby_hood", String(100), nullable=True)
     avenue = Column("avenue", String(100), nullable=True)
     number = Column("number", String(60), nullable=True)
-    building_id = Column("building_id", Integer, ForeignKey("building.id"), nullable=False)
+    building_id = Column("building_id", Integer, ForeignKey("master_building.building.id"), nullable=False)
     is_active = Column("is_active", Boolean, nullable=False, default=True)
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
