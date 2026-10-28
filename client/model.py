@@ -30,6 +30,4 @@ class ClientResponse(ClientModel):
 
 class ClientWithMembersResponse(ClientResponse):
     members: list[MemberResponse] = Field(default_factory=list)
-    model_config = ConfigDict(
-        from_attributes=True
-    )
+
