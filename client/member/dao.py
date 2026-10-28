@@ -28,4 +28,4 @@ class MemberDAO(BaseDAO[MemberSchema]):
             .join(ClientSchema, MemberSchema.client_id == ClientSchema.id)
             .where(MemberSchema.client_id == client_id)
         )
-        return list(self.database.execute(stmt).all())
+        return list(self.database.scalars(stmt).all())

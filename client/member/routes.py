@@ -14,7 +14,7 @@ def get_service(database: Session = Depends(get_slave_database)) -> MemberServic
     return MemberService(database)
 
 
-@admin_member_router.post('/register', response_model=MemberResponse, status_code=status.HTTP_201_CREATED)
+@admin_member_router.post('/create', response_model=MemberResponse, status_code=status.HTTP_201_CREATED)
 async def create(model: MemberModel, service: MemberService = Depends(get_service),
                  # current_user=Depends(require_permission('MEMBER:CREATE'))
                  ) -> MemberResponse:
@@ -28,7 +28,7 @@ async def update(member_id: int, model: MemberModel, service: MemberService = De
     return service.update(member_id, model)
 
 
-@admin_member_router.get('/get/{client_id}', response_model=list[MemberResponse], status_code=status.HTTP_200_OK)
+@admin_member_router.get('/get/members/{client_id}', response_model=list[MemberResponse], status_code=status.HTTP_200_OK)
 async def get_members(client_id: int, service: MemberService = Depends(get_service),
                       # current_user=Depends(require_permission('MEMBER:READ'))
                       ) -> list[MemberResponse]:
