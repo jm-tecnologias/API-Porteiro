@@ -4,8 +4,6 @@ from sqlalchemy.orm import Session
 from building.database.schemas import ApartmentSchema
 from client.database.schemas import MemberSchema, ClientSchema
 from utils.baseDao import BaseDAO
-from typing import TypeVar
-T = TypeVar("T")
 
 
 class MemberDAO(BaseDAO[MemberSchema]):
@@ -15,14 +13,14 @@ class MemberDAO(BaseDAO[MemberSchema]):
             model=MemberSchema
         )
 
-    def find_member(self, token: str) -> T:
+    def find_member(self, token: str) -> MemberSchema:
         stmt = (
             select(MemberSchema, ApartmentSchema)
             .join(ApartmentSchema, MemberSchema.apartment_id == ApartmentSchema.id)
             .where(MemberSchema.token == token))
         return self.database.execute(stmt).one_or_none()
 
-    def get_members_by_client_id(self, client_id: int) -> list[T]:
+    def get_members_by_client_id(self, client_id: int) -> list[MemberSchema]:
         stmt = (
             select(MemberSchema, ClientSchema)
             .join(ClientSchema, MemberSchema.client_id == ClientSchema.id)

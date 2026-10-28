@@ -27,7 +27,7 @@ class ApartmentService:
             building_id=ap.building_id,
             description=ap.description,
             occupation_state=ap.occupation_state,
-            _type=ap.type,
+            type=ap.type,
         )
         try:
             return self.dao.create(new)
@@ -50,6 +50,9 @@ class ApartmentService:
 
     def list_all(self) -> list[ApartmentResponse]:
         return self.dao.find_all()
+
+    def get_apartment_by_client_id(self, client_id):
+        return self.dao.get_apartment(client_id)
 
 
 # from building.database import models
