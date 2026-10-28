@@ -1,8 +1,10 @@
 from fastapi import APIRouter
 
-from client.routes import client_router
+from client.member.routes import admin_member_router
+from client.routes import admin_client_router
 
-router = APIRouter(prefix="/api")
+client_router = APIRouter(prefix="/api")
 
-router.include_router(client_router)
+client_router.include_router(admin_client_router)
+client_router.include_router(admin_member_router)
 

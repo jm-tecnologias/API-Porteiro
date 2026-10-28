@@ -56,6 +56,9 @@ class MemberService:
             raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                                 detail='Was Not Possible To Update Data!')
 
+    def get_members(self, client_id: int) -> list[MemberResponse]:
+        return self.dao.get_members_by_client_id(client_id)
+
     def scan_member(self, token: str) -> MemberApartmentResponse:
         data = self.dao.find_member(token)
         me, ap = data

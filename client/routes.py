@@ -6,34 +6,29 @@ from client.model import ClientResponse, ClientModel, ClientWithMembersResponse
 from client.service import ClientService
 from Building_Master.database.tenant_database import get_slave_database
 
-client_router = APIRouter(prefix='/client', tags=['Clients'])
+admin_client_router = APIRouter(prefix='/client', tags=['Clients'])
 
 
 def get_service(database: Session = Depends(get_slave_database)) -> ClientService:
     return ClientService(database)
 
 
-@client_router.post('/register', response_model=ClientResponse, status_code=status.HTTP_201_CREATED)
+@admin_client_router.post('/register', response_model=ClientResponse, status_code=status.HTTP_201_CREATED)
 async def create(model: ClientModel, service: ClientService = Depends(get_service),
                  # current_user=Depends(require_permission('CLIENT:CREATE'))
                  ) -> ClientResponse:
     return service.create(model)
 
 
-@client_router.patch('/update/{client_id}', response_model=ClientWithMembersResponse, status_code=status.HTTP_200_OK)
+@admin_client_router.patch('/update/{client_id}', response_model=ClientWithMembersResponse, status_code=status.HTTP_200_OK)
 async def update(client_id: int, model: ClientModel, service: ClientService = Depends(get_service),
                  # current_user=Depends(require_permission('CLIENT:UPDATE'))
                  ) -> ClientWithMembersResponse:
     return service.update(client_id, model)
 
 
-@client_router.get('/list-all', response_model=list[ClientWithMembersResponse], status_code=status.HTTP_200_OK)
+@admin_client_router.get('/list', response_model=list[ClientWithMembersResponse], status_code=status.HTTP_200_OK)
 async def get_clients(service: ClientService = Depends(get_service),
                       # current_user=Depends(require_permission('CLIENT:READ'))
                       ) -> list[ClientWithMembersResponse]:
-    return service.list_all()
-
-
-@client_router.get('/list', response_model=list[ClientWithMembersResponse], status_code=status.HTTP_200_OK)
-async def get_clients(service: ClientService = Depends(get_service)) -> list[ClientWithMembersResponse]:
     return service.list_all()
