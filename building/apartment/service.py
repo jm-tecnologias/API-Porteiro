@@ -1,6 +1,8 @@
 from fastapi import HTTPException, status
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
+
+from Building_Master.database.master_database import MasterSessionLocal
 from building.apartment.dao import ApartmentDAO
 from building.apartment.model import ApartmentResponse, ApartmentModel
 from building.dao import BuildingDAO
@@ -13,12 +15,12 @@ class ApartmentService:
         self.dao_build = BuildingDAO(database)
 
     def create(self, ap: ApartmentModel) -> ApartmentResponse:
-        building = self.dao_build.find_by_id(ap.building_id)
-        if not building:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='Parent Data Not Found!')
-        apartment = self.dao.find_by_number(ap.number, ap.building_id)
-        if apartment:
-            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='Apartment Number Already Exist!')
+        # building = self.dao_build.find_by_id(ap.building_id)
+        # if not building:
+        #     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='Parent Data Not Found!')
+        # apartment = self.dao.find_by_number(ap.number, ap.building_id)
+        # if apartment:
+        #     raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='Apartment Number Already Exist!')
         new = ApartmentSchema(
             floor=ap.floor,
             number=ap.number,
@@ -50,28 +52,19 @@ class ApartmentService:
         return self.dao.find_all()
 
 
-# from utils.database import SessionLocal
 # from building.database import models
-# database = SessionLocal()
+# database = MasterSessionLocal()
 # try:
 #     service = ApartmentService(database)
 #     ap = ApartmentModel(
 #         floor="20",
 #         number="A1",
 #         type="T4",
-#         description="Apartamento tipo 4 - Familia. todos quartos Suite, duas varandas, cozinha e copa.
-#         Sala de Jantar e de estar, um escritorio geral e um junto ao quarto peincipal",
+#         description="Apartamento tipo 4 - Familia. todos quartos Suite, duas varandas, cozinha e copa. Sala de Jantar e de estar, um escritorio geral e um junto ao quarto peincipal",
 #         building_id=1,
 #     )
 #     ap = service.create(ap)
-#     print('Apartment Created')
-#     print('ID: ', ap.id)
-#     print('Floor: ', ap.floor)
-#     print('Number: ', ap.number)
-#     print('Type: ', ap.type)
-#     print('Description: ', ap.description)
-#     print('Building ID: ', ap.building_id)
-#     print('Status: ', ap.status)
+#
 # finally:
 #     database.close()
 

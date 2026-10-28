@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from building.apartment.model import ApartmentResponse, ApartmentModel
 from building.apartment.service import ApartmentService
-from Building_Master.auth.user.permissions import require_permission
+# from Building_Master.auth.user.permissions import require_permission
 from Building_Master.database.tenant_database import get_slave_database
 
 admin_apartment_router = APIRouter(prefix='/apartment', tags=['Apartments'])
@@ -13,7 +13,7 @@ def get_service(database: Session = Depends(get_slave_database)) -> ApartmentSer
     return ApartmentService(database)
 
 
-@admin_apartment_router.post('/register', response_model=ApartmentResponse, status_code=status.HTTP_201_CREATED)
+@admin_apartment_router.post('/create', response_model=ApartmentResponse, status_code=status.HTTP_201_CREATED)
 async def register(ap: ApartmentModel, service: ApartmentService = Depends(get_service),
                    # current_user=Depends(require_permission('APARTMENT:CREATE'))
                    ) -> ApartmentResponse:
