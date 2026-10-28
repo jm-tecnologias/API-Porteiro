@@ -55,30 +55,6 @@ class UserService:
             user=user,
             employee=employee
         )
-            #
-            # user=UserResponse(
-            #     id=user.id,
-            #     username=user.username,
-            #     description=user.description,
-            #     employee_id=user.employee_id,
-            #     is_active=user.is_active,
-            #     created_at=user.created_at,
-            #     updated_at=user.updated_at
-            # ),
-            # employee=EmployeeResponse(
-            #     id=employee.id,
-            #     code=employee.code,
-            #     name=employee.name,
-            #     surname=employee.surname,
-            #     description=employee.description,
-            #     building_id=employee.building_id,
-            #     is_active=employee.is_active,
-            #     created_at=employee.created_at,
-            #     updated_at=employee.updated_at
-            # )
-        # )
-
-
 
 
 # from Building_Master.database.master_database import MasterSessionLocal

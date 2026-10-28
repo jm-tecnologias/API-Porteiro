@@ -16,6 +16,7 @@ from Building_Master.auth.user.employee.routes import teste_user_router
 # from building.check_in_out.visitor.routes import admin_visitor_checkInOut_router
 
 from Building_Master.database.master_database import create_database_tables
+from Building_Master.main import master_router
 from client.main import router as client_router
 from building.main import building_router
 
@@ -79,6 +80,8 @@ def root():
 # # app.include_router(visitor_router)
 #
 #
+app.include_router(master_router)
+
 app.include_router(teste_user_router)
 app.include_router(client_router)
 app.include_router(building_router)

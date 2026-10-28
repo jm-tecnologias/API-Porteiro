@@ -45,11 +45,11 @@ class UserResponse(SchemaBase):
 
 
 class LoginTokenResponse(SchemaBase):
-    access_token: str
-    token_type: str = "bearer"
+    access_token: Optional[str] = None
+    token_type: Optional[str] = "bearer"
     user: UserResponse
     employee: EmployeeResponse
-    histories: list[UserHistoryResponse] = Field(default_factory=list)
+    # histories: list[UserHistoryResponse] = Field(default_factory=list)
 
 
 # ============================================================
@@ -57,10 +57,10 @@ class LoginTokenResponse(SchemaBase):
 # ============================================================
 
 class UserHistoryCreate(SchemaBase):
-    user_id: int = Field(gt=0)
-    action: str = Field(min_length=1, max_length=255)
+    user_id: Optional[int] = None
+    action: Optional[str] = None
 
 
 class UserHistoryResponse(UserHistoryCreate):
-    id: int
-    accessed_at: datetime
+    id: Optional[int] = None
+    accessed_at: Optional[datetime] = None

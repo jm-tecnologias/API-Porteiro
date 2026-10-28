@@ -1,7 +1,6 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
-from building.database import models
 from Building_Master.auth.user.employee.model import LoginTokenResponse, UserCreate
 from Building_Master.auth.user.employee.service import UserService
 from Building_Master.database.master_database import get_master_database

@@ -17,6 +17,12 @@ class BuildingSchema(Base):
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
     # address = relacao com endereco(relacao um para um)
+    address = relationship(
+        "AddressSchema",
+        back_populates="building",
+        order_by="AddressSchema.id.asc()",
+        cascade="all, delete-orphan",
+    )
     contacts = relationship(
         "ContactSchema",
         back_populates="building",
@@ -76,6 +82,10 @@ class AddressSchema(Base):
     is_active = Column("is_active", Boolean, nullable=False, default=True)
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
+    building = relationship(
+        "BuildingSchema",
+        back_populates="address",
+    )
 
     def __init__(self, building_id: int, province: str, city: str, nearby_hood: str | None, avenue: str | None,
                  number: int | None):
