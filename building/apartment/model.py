@@ -1,10 +1,13 @@
 from datetime import datetime
 from typing import Optional
+from pydantic import BaseModel, ConfigDict
 
-from pydantic import BaseModel
+
+class SchemaBase(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
 
 
-class ApartmentModel(BaseModel):
+class ApartmentModel(SchemaBase):
     floor: Optional[str] = None
     number: Optional[str] = None
     type: Optional[str] = None

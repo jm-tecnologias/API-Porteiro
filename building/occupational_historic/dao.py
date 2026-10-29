@@ -13,11 +13,16 @@ class HistoricDAO(BaseDAO[HistoricSchema]):
             model=HistoricSchema
         )
 
-    def list_all(self) -> T:
+    def list_all_client_historic(self, client_id) -> T:
         stmt = (select(HistoricSchema, ApartmentSchema)
                 .join(ApartmentSchema, HistoricSchema.apartment_id == ApartmentSchema.id)
+                .where(HistoricSchema.client_id == client_id)
                 )
         return self.database.execute(stmt).all()
+
+    # def list_all_client_historic(self, client_id) -> list[HistoricSchema]:
+    #     stmt = select(HistoricSchema).where(HistoricSchema.client_id == client_id)
+    #     return list(self.database.scalars(stmt).all())
 
     def find_by_created_at(self, created_at: str) -> HistoricSchema:
         stmt = select(HistoricSchema).where(HistoricSchema.created_at.like(f'{created_at}%'))

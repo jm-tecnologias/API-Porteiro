@@ -50,30 +50,21 @@ class HistoricService:
             raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                                 detail='Was Not Possible To Update Data!')
 
-    def list_all(self) -> list[HistoricApartmentResponse]:
-        data = self.dao.list_all()
+    def list_client_historic(self, client_id: int) -> list[HistoricApartmentResponse]:
+        data = self.dao.list_all_client_historic(client_id)
         if data is None:
             return None
         historic_apartment = []
         for parts in data:
-            hist, ap = parts
-            historic_apartment.append(HistoricApartmentResponse(
-                historic=HistoricResponse(
-                    client_id=hist.client_id,
-                    apartment_id=hist.apartment_id,
-                    occupational_date=hist.occupational_date,
-                    final_date=hist.final_date,
-                    description=hist.description
-                ),
-                apartment=ApartmentResponse(
-                    id=ap.id,
-                    floor=ap.floor,
-                    number=ap.number,
-                    type=ap.type,
-                    occupation_state=ap.occupation_state,
-                    description=ap.description
+            historic, apartment = parts
+            print('TIPO: ', type(historic))
+
+            historic_apartment.append(
+                HistoricApartmentResponse(
+                    historic=historic,
+                    apartment=apartment
                 )
-            ))
+            )
         return historic_apartment
 
 # from utils.database import SessionLocal
