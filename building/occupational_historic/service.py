@@ -15,11 +15,11 @@ class HistoricService:
         self.dao_client = ClientDAO(database)
 
     def create(self, model: HistoricModel) -> HistoricResponse:
-        client = self.dao_client.find_by_id(model.client_id)
-        if client:
-            if not client.status:
-                raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-                                    detail='Client Is No Longer Active!')
+        # client = self.dao_client.find_by_id(model.client_id)
+        # if client:
+        #     if not client.status:
+        #         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+        #                             detail='Client Is No Longer Active!')
         new = HistoricSchema(
             client_id=model.client_id,
             user_id=model.user_id,

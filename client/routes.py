@@ -13,7 +13,7 @@ def get_service(database: Session = Depends(get_slave_database)) -> ClientServic
     return ClientService(database)
 
 
-@admin_client_router.post('/register', response_model=ClientResponse, status_code=status.HTTP_201_CREATED)
+@admin_client_router.post('/create', response_model=ClientResponse, status_code=status.HTTP_201_CREATED)
 async def create(model: ClientModel, service: ClientService = Depends(get_service),
                  # current_user=Depends(require_permission('CLIENT:CREATE'))
                  ) -> ClientResponse:

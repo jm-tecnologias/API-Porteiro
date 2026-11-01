@@ -5,14 +5,14 @@ from sqlalchemy.orm import Session
 from Building_Master.database.master_database import MasterSessionLocal
 from building.apartment.dao import ApartmentDAO
 from building.apartment.model import ApartmentResponse, ApartmentModel
-from building.dao import BuildingDAO
+# from building.dao import BuildingDAO
 from building.database.schemas.apartment_schema import ApartmentSchema
 
 
 class ApartmentService:
     def __init__(self, database: Session):
         self.dao = ApartmentDAO(database)
-        self.dao_build = BuildingDAO(database)
+        # self.dao_build = BuildingDAO(database)
 
     def create(self, ap: ApartmentModel) -> ApartmentResponse:
         # building = self.dao_build.find_by_id(ap.building_id)
@@ -51,8 +51,11 @@ class ApartmentService:
     def list_all(self) -> list[ApartmentResponse]:
         return self.dao.find_all()
 
-    def get_apartment_by_client_id(self, client_id):
+    def get_apartment_by_client_id(self, client_id: int) -> ApartmentResponse:
         return self.dao.get_apartment(client_id)
+
+    def get_apartment_by_id(self, apartment_id: int) -> ApartmentResponse:
+        return self.dao.find_by_id(apartment_id)
 
 
 # from building.database import models

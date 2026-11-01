@@ -25,10 +25,10 @@ class MemberSchema(Base):
                    default=lambda: secrets.token_urlsafe(24))
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
-    # client = relationship(
-    #     "ClientSchema",
-    #     back_populates="members",
-    # )
+    client = relationship(
+        "ClientSchema",
+        back_populates="members",
+    )
     # checkedStatus = relationship(
     #     "MemberCheckInOutSchema",
     #     back_populates="member",

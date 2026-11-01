@@ -36,8 +36,20 @@ async def list_all(service: ApartmentService = Depends(get_service),
     return service.list_all()
 
 
-@admin_apartment_router.get('/get/{client_id}', response_model=ApartmentResponse, status_code=status.HTTP_200_OK)
+@admin_apartment_router.get('/get-client-apartment/{client_id}', response_model=ApartmentResponse,
+                            status_code=status.HTTP_200_OK)
 async def get_apartment(client_id: int, service: ApartmentService = Depends(get_service),
                         # current_user=Depends(require_permission('APARTMENT:READ'))
                         ) -> ApartmentResponse:
     return service.get_apartment_by_client_id(client_id)
+
+
+# ==============================
+# get apartment for portaria
+# ==============================
+@admin_apartment_router.get('/get-apartment/{apartment_id}', response_model=ApartmentResponse,
+                            status_code=status.HTTP_200_OK)
+async def get_apartment(apartment_id: int, service: ApartmentService = Depends(get_service),
+                        # current_user=Depends(require_permission('APARTMENT:READ'))
+                        ) -> ApartmentResponse:
+    return service.get_apartment_by_id(apartment_id)

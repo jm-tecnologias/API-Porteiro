@@ -6,7 +6,6 @@ from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field
 
 from client.member.model import MemberResponse
-from building.occupational_historic.model import HistoricResponse
 
 
 class ClientModel(BaseModel):
@@ -22,7 +21,6 @@ class ClientResponse(ClientModel):
     id: Optional[int] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
-    historical: list[HistoricResponse] = Field(default_factory=list)
     model_config = ConfigDict(
         from_attributes=True
     )

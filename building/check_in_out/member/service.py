@@ -26,6 +26,9 @@ class MemberCheckInOutService:
             self.dao.rollback()
             raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='Was Not Possible To Add Data!')
 
+    def get_check_in_outs(self, member_id: int) -> list[MemberCheckInOutResponse]:
+        return self.dao.get_check_in_outs(member_id)
+
 
 # from utils.database import SessionLocal
 # from building.database import models

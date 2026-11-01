@@ -2,12 +2,12 @@ from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 from building.apartment.model import ApartmentResponse
-from building.qrcode_service import QRCodeService
-from client.member.MemberApartmentResponse import MemberApartmentResponse
+
 from client.member.dao import MemberDAO
 from client.member.model import MemberResponse, MemberModel
 from client.database.schemas import MemberSchema
 from utils.apiConfig import API_CONFIG
+from utils.qrcode_service import QRCodeService
 
 
 class MemberService:
@@ -59,45 +59,29 @@ class MemberService:
     def get_members(self, client_id: int) -> list[MemberResponse]:
         return self.dao.get_members_by_client_id(client_id)
 
-    def scan_member(self, token: str) -> MemberApartmentResponse:
-        data = self.dao.find_member(token)
-        me, ap = data
-        return MemberApartmentResponse(
-            member=MemberResponse(
-                user_id=me.user_id,
-                client_id=me.client_id,
-                apartment_id=me.apartment_id,
-                doc_id=me.doc_id,
-                name=me.name,
-                surname=me.surname,
-                phone=me.phone,
-                email=me.email,
-                client_relationship=me.client_relationship,
-                description=me.description,
-                status=me.status,
-                profile_pic_url=API_CONFIG['BASE_URL'] + me.profile_pic_url,
-                # barcode_url
-                barcode_url=(API_CONFIG['BASE_URL'] + f"/media/qrcodes/M{me.token}.png"),
-                id=me.id,
-                token=me.token,
-                created_at=me.created_at,
-                updated_at=me.updated_at,
-                visitors=me.visitors,
-                checkedStatus=me.checkedStatus
-            ),
-            apartment=ApartmentResponse(
-                floor=ap.floor,
-                number=ap.number,
-                type=ap.type,
-                description=ap.description,
-                occupation_state=ap.occupation_state,
-                building_id=ap.building_id,
-                status=ap.status,
-                id=ap.id,
-                created_at=ap.created_at,
-                updated_at=ap.updated_at
-            )
+    def scan_member(self, token: str) -> MemberResponse:
+        me = self.dao.find_by_token(token)
+        return MemberResponse(
+            user_id=me.user_id,
+            client_id=me.client_id,
+            apartment_id=me.apartment_id,
+            doc_id=me.doc_id,
+            name=me.name,
+            surname=me.surname,
+            phone=me.phone,
+            email=me.email,
+            client_relationship=me.client_relationship,
+            description=me.description,
+            status=me.status,
+            profile_pic_url=API_CONFIG['BASE_URL'] + me.profile_pic_url,
+            qrcode_url=(API_CONFIG['BASE_URL'] + f"/media/qrcodes/M{me.token}.png"),
+            id=me.id,
+            token=me.token,
+            created_at=me.created_at,
+            updated_at=me.updated_at,
+            visitors=me.visitors,
         )
+
 
 
 # from utils.database import SessionLocal

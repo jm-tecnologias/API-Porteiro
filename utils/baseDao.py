@@ -35,6 +35,10 @@ class BaseDAO(Generic[T]):
         stmt = select(self.model).where(self.model.name == obj_name)
         return self.database.scalar(stmt)
 
+    def find_by_token(self, obj_token: str) -> T:
+        stmt = select(self.model).where(self.model.token == obj_token)
+        return self.database.scalar(stmt)
+
     def find_by_surname(self, obj_surname: str) -> T:
         stmt = select(self.model).where(self.model.surname == obj_surname)
         return self.database.scalar(stmt)

@@ -1,7 +1,6 @@
 from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field
-from building.check_in_out.member.model import MemberCheckInOutResponse
 from client.member.visitor.model import VisitorResponse
 
 
@@ -18,7 +17,7 @@ class MemberModel(BaseModel):
     description: Optional[str] = None
     status: Optional[bool] = None
     profile_pic_url: Optional[str] = None
-    barcode_url: Optional[str] = None
+    qrcode_url: Optional[str] = None
 
 
 class MemberResponse(MemberModel):
@@ -27,7 +26,6 @@ class MemberResponse(MemberModel):
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
     visitors: list[VisitorResponse] = Field(default_factory=list)
-    checkedStatus: list[MemberCheckInOutResponse] = Field(default_factory=list)
     model_config = ConfigDict(
         from_attributes=True
     )

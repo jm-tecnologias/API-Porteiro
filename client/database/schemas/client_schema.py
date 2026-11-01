@@ -21,12 +21,12 @@ class ClientSchema(Base):
     #     "BuildingSchema",
     #     back_populates="clients",
     # )
-    # members = relationship(
-    #     "MemberSchema",
-    #     back_populates="client",
-    #     order_by="MemberSchema.id.asc()",
-    #     cascade="all, delete-orphan",
-    # )
+    members = relationship(
+        "MemberSchema",
+        back_populates="client",
+        order_by="MemberSchema.id.asc()",
+        cascade="all, delete-orphan",
+    )
     # historical = relationship(
     #     "HistoricSchema",
     #     back_populates="client",

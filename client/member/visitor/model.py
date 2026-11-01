@@ -1,7 +1,6 @@
 from datetime import datetime, date, time
 from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field
-from building.check_in_out.visitor.model import VisitorCheckInOutResponse
 
 
 class VisitorModel(BaseModel):
@@ -20,7 +19,6 @@ class VisitorResponse(VisitorModel):
     token: Optional[str] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
-    visitor_check_historic: list[VisitorCheckInOutResponse] = Field(default_factory=list)
     model_config = ConfigDict(
         from_attributes=True
     )

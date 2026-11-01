@@ -1,3 +1,4 @@
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from building.database.schemas import MemberCheckInOutSchema
@@ -10,3 +11,7 @@ class MemberCheckInOutDAO(BaseDAO[MemberCheckInOutSchema]):
             database=database,
             model=MemberCheckInOutSchema
         )
+
+    def get_check_in_outs(self, memer_id: int) -> list[MemberCheckInOutSchema]:
+        stmt = select(MemberCheckInOutSchema).where(MemberCheckInOutSchema.member_id == memer_id)
+        return list(self.database.scalars(stmt).all())

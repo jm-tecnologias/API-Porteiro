@@ -12,10 +12,6 @@ class MemberCheckInOutSchema(Base):
     note = Column("note", String(1000), nullable=True)
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now, primary_key=True)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
-    # member = relationship(
-    #     "MemberSchema",
-    #     back_populates="checkedStatus",
-    # )
 
     def __init__(self, member_id: int, user_id: int, status: str, note: str | None):
         self.member_id = member_id

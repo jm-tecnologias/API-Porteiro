@@ -13,7 +13,7 @@ def get_service(database: Session = Depends(get_slave_database)) -> HistoricServ
     return HistoricService(database)
 
 
-@admin_historic_router.post('/register', response_model=HistoricResponse, status_code=status.HTTP_201_CREATED)
+@admin_historic_router.post('/create', response_model=HistoricResponse, status_code=status.HTTP_201_CREATED)
 async def create(model: HistoricModel, service: HistoricService = Depends(get_service),
                  # current_user=Depends(require_permission('HISTORIC:CREATE'))
                  ) -> HistoricResponse:
