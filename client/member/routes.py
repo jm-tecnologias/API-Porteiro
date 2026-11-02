@@ -27,7 +27,8 @@ async def update(member_id: int, model: MemberModel, service: MemberService = De
     return service.update(member_id, model)
 
 
-@admin_member_router.get('/get/members/{client_id}', response_model=list[MemberResponse], status_code=status.HTTP_200_OK)
+@admin_member_router.get('/get/members/{client_id}', response_model=list[MemberResponse],
+                         status_code=status.HTTP_200_OK)
 async def get_members(client_id: int, service: MemberService = Depends(get_service),
                       # current_user=Depends(require_permission('MEMBER:READ'))
                       ) -> list[MemberResponse]:
@@ -42,3 +43,10 @@ async def scan_member(token: str, service: MemberService = Depends(get_service),
                       # current_user=Depends(require_permission('MEMBER:READ'))
                       ) -> MemberResponse:
     return service.scan_member(token)
+
+
+@admin_member_router.get('/get-member/{member_id}', response_model=MemberResponse, status_code=status.HTTP_200_OK)
+async def find_member_by_id(member_id: int, service: MemberService = Depends(get_service),
+                            # current_user=Depends(require_permission('MEMBER:READ'))
+                            ) -> MemberResponse:
+    return service.find_member_by_id(member_id)

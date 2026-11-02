@@ -32,7 +32,7 @@ app.add_middleware(
 
 @app.get("/")
 def root():
-    return {"Message": "Gate Control System API Is Online."}
+    return {"Message": "Gate Control API System Is Online."}
 
 
 # Rotas Administrativas

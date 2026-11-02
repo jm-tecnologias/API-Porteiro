@@ -6,7 +6,7 @@ from building.check_in_out.member.model import MemberCheckInOutResponse, MemberC
 from building.check_in_out.member.service import MemberCheckInOutService
 from Building_Master.database.tenant_database import get_slave_database
 
-admin_member_checkInOut_router = APIRouter(prefix='/check-in-out',
+admin_member_checkInOut_router = APIRouter(prefix='/member/check-in-out',
                                            tags=['Member Check In-Out'])
 
 

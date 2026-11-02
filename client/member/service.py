@@ -59,6 +59,9 @@ class MemberService:
     def get_members(self, client_id: int) -> list[MemberResponse]:
         return self.dao.get_members_by_client_id(client_id)
 
+    def find_member_by_id(self, member_id: int) -> MemberResponse:
+        return self.dao.find_by_id(member_id)
+
     def scan_member(self, token: str) -> MemberResponse:
         me = self.dao.find_by_token(token)
         return MemberResponse(

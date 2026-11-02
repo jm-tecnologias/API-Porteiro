@@ -15,13 +15,13 @@ class VisitorDAO(BaseDAO[VisitorSchema]):
             model=VisitorSchema
         )
 
-    def find_visitor(self, token: str) -> T:
-        stmt = (
-            select(VisitorSchema, MemberSchema, ApartmentSchema)
-            .join(MemberSchema, MemberSchema.id == VisitorSchema.member_id)
-            .join(ApartmentSchema, MemberSchema.apartment_id == ApartmentSchema.id)
-            .where(VisitorSchema.token == token))
-        return self.database.execute(stmt).one_or_none()
+    # def find_visitor(self, token: str) -> T:
+    #     stmt = (
+    #         select(VisitorSchema, MemberSchema, ApartmentSchema)
+    #         .join(MemberSchema, MemberSchema.id == VisitorSchema.member_id)
+    #         .join(ApartmentSchema, MemberSchema.apartment_id == ApartmentSchema.id)
+    #         .where(VisitorSchema.token == token))
+    #     return self.database.execute(stmt).one_or_none()
 
     def list_all(self) -> list[T]:
         stmt = (select(VisitorSchema, MemberSchema)

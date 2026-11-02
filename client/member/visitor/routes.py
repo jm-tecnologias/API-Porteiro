@@ -8,7 +8,7 @@ from client.member.visitor.model import VisitorResponse, VisitorModel
 from client.member.visitor.service import VisitorService
 from Building_Master.database.tenant_database import get_slave_database
 
-admin_visitor_router = APIRouter(prefix='/visitor', tags=['Buildings', 'Visitors'])
+admin_visitor_router = APIRouter(prefix='/visitor', tags=['Visitors'])
 
 
 def get_service(database: Session = Depends(get_slave_database)) -> VisitorService:
@@ -16,15 +16,15 @@ def get_service(database: Session = Depends(get_slave_database)) -> VisitorServi
 
 
 # ==============================
-# get visitor for portaria
+# scan visitor for portaria
 # ==============================
-@admin_visitor_router.get('/get/{token}', response_model=VisitorMemberApartmentResponse,
+@admin_visitor_router.get('/scan/{token}', response_model=VisitorResponse,
                           status_code=status.HTTP_200_OK)
-async def get_visitor(token: str, req: Request,
+async def get_visitor(token: str,
                       service: VisitorService = Depends(get_service),
                       # current_user=Depends(require_permission('VISITOR:READ'))
-                      ) -> VisitorMemberApartmentResponse:
-    return service.scan_visitor(token, str(req.base_url))
+                      ) -> VisitorResponse:
+    return service.scan_visitor(token)
 
 
 @admin_visitor_router.get('/list', response_model=list[VisitorMemberResponse], status_code=status.HTTP_200_OK)

@@ -24,3 +24,6 @@ class VisitorCheckInOutService:
             self.dao.rollback()
             raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                                 detail='Was Not Possible To Add Data!')
+
+    def get_visitor_check_in_outs(self, visitor_id: int) -> list[VisitorCheckInOutResponse]:
+        return self.dao.get_visitor_check_in_outs(visitor_id)

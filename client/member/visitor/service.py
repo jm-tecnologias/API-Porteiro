@@ -11,64 +11,29 @@ from client.member.visitor.VisitorMemberApartmentResponse import VisitorMemberAp
 from client.member.visitor.dao import VisitorDAO
 from client.member.visitor.model import VisitorResponse, VisitorModel
 from client.database.schemas import VisitorSchema
+from utils.apiConfig import API_CONFIG
 
 
 class VisitorService:
     def __init__(self, database: Session):
         self.dao = VisitorDAO(database)
 
-    def scan_visitor(self, token: str, url_req: str) -> VisitorMemberApartmentResponse:
-        data = self.dao.find_visitor(token)
-        vi, me, ap = data
-        return VisitorMemberApartmentResponse(
-            visitor=VisitorResponse(
-                member_id=vi.member_id,
-                name=vi.name,
-                phone=vi.phone,
-                visitor_date=vi.visitor_date,
-                visitor_time=vi.visitor_time,
-                status=vi.status,
-                description=vi.description,
-                id=vi.id,
-                token=vi.token,
-                barcode_url=(url_req.rstrip('/') + f"/media/qrcodes/V{vi.token}.png"),
-                created_at=vi.created_at,
-                updated_at=vi.updated_at,
-                visitor_check_historic=vi.visitor_check_historic
-            ),
-            member=MemberResponse(
-                user_id=me.user_id,
-                client_id=me.client_id,
-                apartment_id=me.apartment_id,
-                doc_id=me.doc_id,
-                name=me.name,
-                surname=me.surname,
-                phone=me.phone,
-                email=me.email,
-                client_relationship=me.client_relationship,
-                description=me.description,
-                status=me.status,
-                profile_pic_url=me.profile_pic_url,
-                # barcode_url
-                id=me.id,
-                token=me.token,
-                created_at=me.created_at,
-                updated_at=me.updated_at,
-                # visitors=me.visitors,
-                # checkedStatus=me.checkedStatus
-            ),
-            apartment=ApartmentResponse(
-                floor=ap.floor,
-                number=ap.number,
-                type=ap.type,
-                description=ap.description,
-                occupation_state=ap.occupation_state,
-                building_id=ap.building_id,
-                status=ap.status,
-                id=ap.id,
-                created_at=ap.created_at,
-                updated_at=ap.updated_at
-            )
+    def scan_visitor(self, token: str) -> VisitorResponse:
+        vi = self.dao.find_by_token(token)
+        return VisitorResponse(
+            member_id=vi.member_id,
+            name=vi.name,
+            phone=vi.phone,
+            visitor_date=vi.visitor_date,
+            visitor_time=vi.visitor_time,
+            status=vi.status,
+            description=vi.description,
+            id=vi.id,
+            token=vi.token,
+            qrcode_url=(API_CONFIG['BASE_URL'] + f"/media/qrcodes/V{vi.token}.png"),
+            created_at=vi.created_at,
+            updated_at=vi.updated_at,
+            # visitor_check_historic=vi.visitor_check_historic
         )
 
     def list_all(self, url_req: str) -> list[VisitorMemberResponse]:
