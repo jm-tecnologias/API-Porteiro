@@ -8,14 +8,14 @@ from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Boolean
 
 class UserSchema(Base):
     __tablename__ = 'user'
-    __table_args__ = {
-        "schema": "master_building",
-    }
     id = Column(Integer, primary_key=True, autoincrement=True)
     username = Column("username", String(15), nullable=False)
     password = Column("password", String(500), nullable=False)
+    name = Column("name", String(30), nullable=False)
+    surname = Column("surname", String(50), nullable=False)
+    flag = Column("flag", String(8), nullable=False)  # employee or client
     description = Column("description", String(1000), nullable=True)
-    employee_id = Column("employee_id", Integer, ForeignKey("master_building.employee.id"), nullable=False)
+    building_id = Column("building_id", Integer, ForeignKey("building.id"), nullable=False)
     is_active = Column("is_active", Boolean, nullable=False, default=True)
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
@@ -30,20 +30,26 @@ class UserSchema(Base):
             self,
             username: str,
             password: str,
-            employee_id: int,
+            name: str,
+            surname: str,
+            flag: str,
+            building_id: int,
             description: str | None = None
     ):
         self.username = username
         self.password = password
+        self.name = name
+        self.surname = surname
+        self.flag = flag
+        self.building_id = building_id
         self.description = description
-        self.employee_id = employee_id
 
 
 class UserHistorySchema(Base):
     __tablename__ = "user_history"
 
     id = Column("id", Integer, primary_key=True, autoincrement=True)
-    user_id = Column("user_id", Integer, ForeignKey("master_building.user.id"), nullable=False)
+    user_id = Column("user_id", Integer, ForeignKey("user.id"), nullable=False)
     action = Column("action", String(50), nullable=False)
     accessed_at = Column("accessed_at", DateTime, default=datetime.now, nullable=False)
     user = relationship(

@@ -62,7 +62,9 @@ def get_authorized_database_name(
 
     # 4. Obter a configuração activa da base de dados.
     configs = (
-        master_db.query(BuildingDatabasesSchema, UserBuildingsSchema)
+        master_db.query(
+            BuildingDatabasesSchema,
+            UserBuildingsSchema)
         .filter(
             BuildingDatabasesSchema.database_name.like(f"{database_name}%"),
             BuildingDatabasesSchema.building_id == UserBuildingsSchema.building_id,

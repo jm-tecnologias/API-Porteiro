@@ -7,16 +7,15 @@ from Building_Master.database.base import Base
 
 class BuildingSchema(Base):
     __tablename__ = "building"
-    __table_args__ = {
-        "schema": "master_building",
-    }
+    # __table_args__ = {
+    #     "schema": "master_building",
+    # }
     id = Column("id", Integer, primary_key=True, autoincrement=True)
     name = Column("name", String(30), nullable=False)
     description = Column("description", String(1000), nullable=True)
     is_active = Column("is_active", Boolean, default=True)
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
-    # address = relacao com endereco(relacao um para um)
     address = relationship(
         "AddressSchema",
         back_populates="building",
@@ -27,18 +26,6 @@ class BuildingSchema(Base):
         "ContactSchema",
         back_populates="building",
         order_by="ContactSchema.id.asc()",
-        cascade="all, delete-orphan",
-    )
-    departments = relationship(
-        "DepartmentSchema",
-        back_populates="building",
-        order_by="DepartmentSchema.id.asc()",
-        cascade="all, delete-orphan",
-    )
-    employees = relationship(
-        "EmployeeSchema",
-        back_populates="building",
-        order_by="EmployeeSchema.id.asc()",
         cascade="all, delete-orphan",
     )
 
@@ -53,7 +40,7 @@ class ContactSchema(Base):
     phone = Column("phone", String(30), nullable=False, unique=True)
     email = Column("email", String(50), nullable=True)
     website = Column("website", String(100), nullable=True)
-    building_id = Column("building_id", Integer, ForeignKey("master_building.building.id"), nullable=False)
+    building_id = Column("building_id", Integer, ForeignKey("building.id"), nullable=False)
     is_active = Column("is_active", Boolean, nullable=False, default=True)
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
@@ -78,7 +65,7 @@ class AddressSchema(Base):
     nearby_hood = Column("nearby_hood", String(100), nullable=True)
     avenue = Column("avenue", String(100), nullable=True)
     number = Column("number", String(60), nullable=True)
-    building_id = Column("building_id", Integer, ForeignKey("master_building.building.id"), nullable=False)
+    building_id = Column("building_id", Integer, ForeignKey("building.id"), nullable=False)
     is_active = Column("is_active", Boolean, nullable=False, default=True)
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)

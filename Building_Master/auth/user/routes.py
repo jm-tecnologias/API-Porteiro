@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
-from Building_Master.auth.user.employee.model import LoginTokenResponse, UserCreate
-from Building_Master.auth.user.employee.service import UserService
+from Building_Master.auth.user.model import LoginTokenResponse, UserCreate
+from Building_Master.auth.user.service import UserService
 from Building_Master.database.master_database import get_master_database
 
 user_router = APIRouter(prefix='/auth/user', tags=['Authentication'])

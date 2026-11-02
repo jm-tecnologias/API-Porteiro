@@ -11,6 +11,7 @@ from client.main import client_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # get_master_database()
     create_database_tables()
     yield
 
@@ -36,8 +37,6 @@ def root():
 
 
 # Rotas Administrativas
-#
 app.include_router(master_router)
-#
 app.include_router(client_router)
 app.include_router(building_router)

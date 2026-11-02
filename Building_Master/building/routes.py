@@ -40,3 +40,4 @@ async def get(building_id: int, service: BuildingService = Depends(get_build_ser
               # current_user=Depends(require_permission('BUILDING:READ'))
               ) -> BuildingResponse:
     return service.get_building(building_id)
+

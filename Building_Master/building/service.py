@@ -9,7 +9,6 @@ from Building_Master.database.schema.building_schema import BuildingSchema
 
 class BuildingService:
     def __init__(self, database: Session):
-        # self.database = database
         self.dao = BuildingDAO(database)
 
     def create(self, build: BuildingCreate) -> BuildingResponse:

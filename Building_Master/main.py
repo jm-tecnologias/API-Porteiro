@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from Building_Master.auth.user.employee.routes import user_router
+from Building_Master.auth.user.routes import user_router
 from Building_Master.building.routes import building_router
 
 

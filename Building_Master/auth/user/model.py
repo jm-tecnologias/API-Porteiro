@@ -3,7 +3,7 @@ from typing import Optional
 from datetime import date, datetime
 from pydantic import BaseModel, ConfigDict, Field
 
-from Building_Master.rh.employee.model import EmployeeResponse
+# from Building_Master.rh.employee.model import EmployeeResponse
 
 
 # ============================================================
@@ -21,24 +21,33 @@ class SchemaBase(BaseModel):
 class UserCreate(SchemaBase):
     username: Optional[str] = None
     password: Optional[str] = None
+    name: Optional[str] = None
+    surname: Optional[str] = None
+    flag: Optional[str] = None
+    building_id: Optional[int] = None
     description: Optional[str] = None
-    employee_id: Optional[int] = None
     is_active: Optional[bool] = True
 
 
 class UserUpdate(SchemaBase):
     username: Optional[str] = None
     password: Optional[str] = None
+    name: Optional[str] = None
+    surname: Optional[str] = None
+    flag: Optional[str] = None
+    building_id: Optional[int] = None
     description: Optional[str] = None
-    employee_id: Optional[int] = None
     is_active: Optional[bool] = True
 
 
 class UserResponse(SchemaBase):
     id: int
     username: str
-    description: str | None
-    employee_id: int
+    name: str
+    surname: str
+    flag: str
+    building_id: int
+    description: str
     is_active: bool
     created_at: datetime
     updated_at: datetime
@@ -48,7 +57,7 @@ class LoginTokenResponse(SchemaBase):
     access_token: Optional[str] = None
     token_type: Optional[str] = "bearer"
     user: UserResponse
-    employee: EmployeeResponse
+    # employee: EmployeeResponse
     # histories: list[UserHistoryResponse] = Field(default_factory=list)
 
 

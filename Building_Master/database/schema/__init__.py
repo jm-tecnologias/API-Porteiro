@@ -1,14 +1,8 @@
 from .building_schema import BuildingSchema
-from .employee_schema import EmployeeSchema
-from .building_schema import BuildingSchema
-from .employee_schema import EmployeeSchema
 from .user_schema import UserSchema
 from .user_building_schema import UserBuildingsSchema
-from .building_databases_schema import BuildingDatabasesSchema
-from .department_schema import DepartmentSchema
-from .department_employee_schema import DepartmentEmployeeSchema
+# from .building_databases_schema import BuildingDatabasesSchema
 from .permission_schema import PermissionSchema
 from .profile_schema import ProfileSchema
 from .profile_permission_schema import ProfilePermissionSchema
 from .user_profile_schema import UserProfileSchema
-from building.database import models

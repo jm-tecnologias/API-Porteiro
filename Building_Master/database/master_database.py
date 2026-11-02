@@ -5,7 +5,8 @@ from typing import Generator
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, Session
 
-from utils.base import Base
+from Building_Master.database.base import Base
+
 load_dotenv()
 MASTER_DATABASE_URL = str(os.getenv("MASTER_DATABASE_URL"))
 

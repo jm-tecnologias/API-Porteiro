@@ -5,8 +5,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from Building_Master.building.address.model import AddressResponse
 from Building_Master.building.contact.model import ContactResponse
-from Building_Master.rh.department.model import DepartmentResponse
-from Building_Master.rh.employee.model import EmployeeResponse
+# from Building_Master.rh.department.model import DepartmentResponse
+# from Building_Master.rh.employee.model import EmployeeResponse
 
 
 # ============================================================
@@ -39,6 +39,6 @@ class BuildingResponse(BuildingCreate):
     updated_at: Optional[datetime] = None
     address: AddressResponse
     contacts: list[ContactResponse] = Field(default_factory=list)
-    departments: list[DepartmentResponse] = Field(default_factory=list)
-    employees: list[EmployeeResponse] = Field(default_factory=list)
+    # departments: list[DepartmentResponse] = Field(default_factory=list)
+    # employees: list[EmployeeResponse] = Field(default_factory=list)
 
