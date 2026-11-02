@@ -14,11 +14,10 @@ from Building_Master.database.schema.building_databases_schema import (
 
 
 def get_authorized_database_name(
-    database_name: str,
-    master_db: Session = Depends(get_master_database),
-    identity=Depends(get_current_user),
+        database_name: str,
+        master_db: Session = Depends(get_master_database),
+        identity=Depends(get_current_user),
 ) -> str:
-
     user_id = identity.id
 
     # 1. Confirmar que o utilizador existe e está activo.
@@ -67,12 +66,17 @@ def get_authorized_database_name(
             UserBuildingsSchema)
         .filter(
             BuildingDatabasesSchema.database_name.like(f"{database_name}%"),
+            BuildingDatabasesSchema.is_active.is_(True),
             BuildingDatabasesSchema.building_id == UserBuildingsSchema.building_id,
             UserBuildingsSchema.user_id == user_id,
-            # BuildingDatabasesSchema.building_id == building_id,
         )
         .first()
     )
+
+    if configs is None:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Configuração da base de dados não encontrada; Serviço/acesso indisponivel/restringido!")
 
     if len(configs) > 2:
         raise HTTPException(
@@ -80,9 +84,7 @@ def get_authorized_database_name(
             detail="Existe mais de uma base de dados activa para este edifício.",
         )
 
-    if configs is None:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Configuração da base de dados não encontrada.")
+
 
     return configs[0].database_name
+
