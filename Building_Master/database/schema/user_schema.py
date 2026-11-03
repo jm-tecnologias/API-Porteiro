@@ -16,6 +16,7 @@ class UserSchema(Base):
     flag = Column("flag", String(8), nullable=False)  # employee or client
     description = Column("description", String(1000), nullable=True)
     building_id = Column("building_id", Integer, ForeignKey("building.id"), nullable=False)
+    member_id = Column('member_id', Integer, nullable=True, default=0)
     is_active = Column("is_active", Boolean, nullable=False, default=True)
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
@@ -34,6 +35,7 @@ class UserSchema(Base):
             surname: str,
             flag: str,
             building_id: int,
+            member_id: int | None = None,
             description: str | None = None
     ):
         self.username = username
@@ -41,6 +43,7 @@ class UserSchema(Base):
         self.name = name
         self.surname = surname
         self.flag = flag
+        self.member_id = member_id
         self.building_id = building_id
         self.description = description
 

@@ -62,7 +62,7 @@ class AddressSchema(Base):
     id = Column(Integer, primary_key=True, autoincrement=True)
     province = Column("province", String(40), nullable=False)
     city = Column("city", String(40), nullable=False)
-    nearby_hood = Column("nearby_hood", String(100), nullable=True)
+    neighborhood = Column("neighborhood", String(100), nullable=True)
     avenue = Column("avenue", String(100), nullable=True)
     number = Column("number", String(60), nullable=True)
     building_id = Column("building_id", Integer, ForeignKey("building.id"), nullable=False)

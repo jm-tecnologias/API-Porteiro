@@ -32,6 +32,7 @@ class UserService:
             name=user_data.name,
             surname=user_data.surname,
             flag=user_data.flag,
+            member_id=user_data.member_id,
             building_id=user_data.building_id,
             description=user_data.description
         )

@@ -1,7 +1,8 @@
 from sqlalchemy.orm import Session
 
-from utils.baseDao import BaseDAO
+
 from Building_Master.database.schema.building_schema import BuildingSchema
+from utils.baseDao import BaseDAO
 
 
 class BuildingDAO(BaseDAO[BuildingSchema]):

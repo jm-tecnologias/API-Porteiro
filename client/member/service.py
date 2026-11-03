@@ -1,7 +1,6 @@
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
-from building.apartment.model import ApartmentResponse
 
 from client.member.dao import MemberDAO
 from client.member.model import MemberResponse, MemberModel
@@ -60,7 +59,28 @@ class MemberService:
         return self.dao.get_members_by_client_id(client_id)
 
     def find_member_by_id(self, member_id: int) -> MemberResponse:
-        return self.dao.find_by_id(member_id)
+        me = self.dao.find_by_id(member_id)
+        # return me
+        return MemberResponse(
+            user_id=me.user_id,
+            client_id=me.client_id,
+            apartment_id=me.apartment_id,
+            doc_id=me.doc_id,
+            name=me.name,
+            surname=me.surname,
+            phone=me.phone,
+            email=me.email,
+            client_relationship=me.client_relationship,
+            description=me.description,
+            status=me.status,
+            profile_pic_url=API_CONFIG['BASE_URL'] + me.profile_pic_url,
+            qrcode_url=(API_CONFIG['BASE_URL'] + f"/media/qrcodes/M{me.token}.png"),
+            id=me.id,
+            token=me.token,
+            created_at=me.created_at,
+            updated_at=me.updated_at,
+            visitors=me.visitors,
+        )
 
     def scan_member(self, token: str) -> MemberResponse:
         me = self.dao.find_by_token(token)

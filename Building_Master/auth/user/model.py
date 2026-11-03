@@ -24,6 +24,7 @@ class UserCreate(SchemaBase):
     name: Optional[str] = None
     surname: Optional[str] = None
     flag: Optional[str] = None
+    member_id: Optional[int] = None
     building_id: Optional[int] = None
     description: Optional[str] = None
     is_active: Optional[bool] = True
@@ -35,6 +36,7 @@ class UserUpdate(SchemaBase):
     name: Optional[str] = None
     surname: Optional[str] = None
     flag: Optional[str] = None
+    member_id: Optional[int] = None
     building_id: Optional[int] = None
     description: Optional[str] = None
     is_active: Optional[bool] = True
@@ -46,6 +48,7 @@ class UserResponse(SchemaBase):
     name: str
     surname: str
     flag: str
+    member_id: int
     building_id: int
     description: str
     is_active: bool

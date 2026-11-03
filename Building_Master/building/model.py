@@ -37,7 +37,7 @@ class BuildingResponse(BuildingCreate):
     id: Optional[int] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
-    address: AddressResponse
+    address: list[AddressResponse] = Field(default_factory=list)
     contacts: list[ContactResponse] = Field(default_factory=list)
     # departments: list[DepartmentResponse] = Field(default_factory=list)
     # employees: list[EmployeeResponse] = Field(default_factory=list)
