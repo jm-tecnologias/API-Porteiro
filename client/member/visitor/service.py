@@ -12,11 +12,33 @@ from client.member.visitor.dao import VisitorDAO
 from client.member.visitor.model import VisitorResponse, VisitorModel
 from client.database.schemas import VisitorSchema
 from utils.apiConfig import API_CONFIG
+from utils.qrcode_service import QRCodeService
 
 
 class VisitorService:
     def __init__(self, database: Session):
         self.dao = VisitorDAO(database)
+
+    def create(self, visitor_model: VisitorModel) -> VisitorResponse:
+        new = VisitorSchema(
+            member_id=visitor_model.member_id,
+            name=visitor_model.name,
+            phone=visitor_model.phone,
+            visitor_date=visitor_model.visitor_date,
+            visitor_time=visitor_model.visitor_time,
+            description=visitor_model.description,
+        )
+
+        try:
+            new_visitor = self.dao.create(new)
+            if new_visitor:
+                QRCodeService.generate_qrcode('V', new_visitor.token)
+            return new_visitor
+
+        except SQLAlchemyError:
+            self.dao.rollback()
+            raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                                detail='Was Not Possible To Add Data!')
 
     def scan_visitor(self, token: str) -> VisitorResponse:
         vi = self.dao.find_by_token(token)

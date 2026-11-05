@@ -15,6 +15,11 @@ def get_service(database: Session = Depends(get_slave_database)) -> VisitorServi
     return VisitorService(database)
 
 
+@admin_visitor_router.post('/create', response_model=VisitorResponse, status_code=status.HTTP_200_OK)
+async def create(model: VisitorModel, service: VisitorService = Depends(get_service)) -> VisitorResponse:
+    return service.create(model)
+
+
 # ==============================
 # scan visitor for portaria
 # ==============================

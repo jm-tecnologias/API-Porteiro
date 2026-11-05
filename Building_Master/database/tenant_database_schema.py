@@ -22,6 +22,7 @@ TENANT_TABLES = {
             "client",
             "member",
             "visitor",
+            "vehicle",
         ],
     },
 
@@ -41,33 +42,8 @@ TENANT_TABLES = {
             "client",
             "member",
             "visitor",
+            "vehicle",
         ],
     },
 
 }
-
-
-# databases = {
-#     database_name: config
-#     for database_name, config in TENANT_TABLES.items()
-#     if database_name.startswith("client")
-# }
-# print(databases)
-from fastapi import HTTPException, status
-
-
-# def get_tenant_database_name(tenant_id: int) -> str:
-#     for database_name, config in TENANT_TABLES.items():
-#         if config["id"] == tenant_id:
-#             return database_name
-#
-#     raise HTTPException(
-#         status_code=status.HTTP_404_NOT_FOUND,
-#         detail="Não existe uma base de dados para o ID indicado.",
-#     )
-#
-#
-# database_name = get_tenant_database_name(1)
-#
-# print(database_name)
-# # building_1

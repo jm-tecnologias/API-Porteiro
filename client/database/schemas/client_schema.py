@@ -17,22 +17,18 @@ class ClientSchema(Base):
     status = Column("status", Boolean, nullable=False, default=True)
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
-    # building = relationship(
-    #     "BuildingSchema",
-    #     back_populates="clients",
-    # )
     members = relationship(
         "MemberSchema",
         back_populates="client",
         order_by="MemberSchema.id.asc()",
         cascade="all, delete-orphan",
     )
-    # historical = relationship(
-    #     "HistoricSchema",
-    #     back_populates="client",
-    #     order_by="HistoricSchema.created_at.asc()",
-    #     cascade="all, delete-orphan",
-    # )
+    vehicles = relationship(
+        "VehicleSchema",
+        back_populates="client",
+        order_by="VehicleSchema.id.asc()",
+        cascade="all, delete-orphan",
+    )
 
     def __init__(self, user_id: int, surname: str, num_members: int | 1,  description: str | None, building_id: int):
         self.user_id = user_id
