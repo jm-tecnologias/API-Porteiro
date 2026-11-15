@@ -14,6 +14,7 @@ class UserSchema(Base):
     name = Column("name", String(30), nullable=False)
     surname = Column("surname", String(50), nullable=False)
     flag = Column("flag", String(8), nullable=False)  # employee or client
+    role = Column("role", String(20), nullable=True)  # Administrador/Gatekeeper/etc...
     description = Column("description", String(1000), nullable=True)
     building_id = Column("building_id", Integer, ForeignKey("building.id"), nullable=False)
     member_id = Column('member_id', Integer, nullable=True, default=0)
@@ -34,6 +35,7 @@ class UserSchema(Base):
             name: str,
             surname: str,
             flag: str,
+            role: str,
             building_id: int,
             member_id: int | None = None,
             description: str | None = None
@@ -43,6 +45,7 @@ class UserSchema(Base):
         self.name = name
         self.surname = surname
         self.flag = flag
+        self.role = role
         self.member_id = member_id
         self.building_id = building_id
         self.description = description

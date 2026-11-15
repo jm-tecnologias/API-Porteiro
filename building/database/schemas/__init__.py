@@ -1,3 +1,4 @@
+from .category_schema import CategorySchema
 from .apartment_schema import ApartmentSchema
 from .member_check_in_out_schema import MemberCheckInOutSchema
 from .visitor_check_in_out_schema import VisitorCheckInOutSchema

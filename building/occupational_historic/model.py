@@ -15,7 +15,7 @@ class HistoricModel(SchemaBase):
     occupational_date: Optional[date] = None
     num_members: Optional[int] = None
     final_date: Optional[date] = None
-    description: Optional[str] = None
+    price: Optional[float] = None
 
 
 class HistoricResponse(HistoricModel):

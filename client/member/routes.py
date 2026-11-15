@@ -32,6 +32,13 @@ async def update(member_id: int, model: MemberModel, service: MemberService = De
     return service.update(member_id, model)
 
 
+@admin_member_router.get('/list', response_model=list[MemberResponse], status_code=status.HTTP_200_OK)
+async def list_all_visitors(service: MemberService = Depends(get_service),
+                            # current_user=Depends(require_permission('VISITOR:READ'))
+                            ) -> list[MemberResponse]:
+    return service.list_all()
+
+
 @admin_member_router.get('/get/members/{client_id}', response_model=list[MemberResponse],
                          status_code=status.HTTP_200_OK)
 async def get_members(client_id: int, service: MemberService = Depends(get_service),

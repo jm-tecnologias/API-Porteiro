@@ -23,10 +23,10 @@ class VisitorDAO(BaseDAO[VisitorSchema]):
     #         .where(VisitorSchema.token == token))
     #     return self.database.execute(stmt).one_or_none()
 
-    def list_all(self) -> list[T]:
-        stmt = (select(VisitorSchema, MemberSchema)
-                .join(MemberSchema, MemberSchema.id == VisitorSchema.member_id)
+    def find_all(self) -> list[VisitorSchema]:
+        stmt = (select(VisitorSchema)
+                # .join(MemberSchema, MemberSchema.id == VisitorSchema.member_id)
                 # .order_by(VisitorSchema.id.desc())
                 .order_by(VisitorSchema.updated_at.desc())
                 )
-        return list(self.database.execute(stmt).all())
+        return list(self.database.scalars(stmt).all())

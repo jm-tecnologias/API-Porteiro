@@ -2,7 +2,7 @@ import secrets
 
 from sqlalchemy.orm import relationship
 
-from client.database.base import Base
+from building.database.base import Base
 from datetime import datetime, date, time
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Date, Time
 
@@ -16,7 +16,7 @@ class VisitorSchema(Base):
     visitor_date = Column("visitor_date", Date, nullable=False)
     visitor_time = Column("visitor_time", Time, nullable=True)
     # 'Esperando Check In','Esperando Check Out', 'Visita Concluida', 'Convite Expirado', 'Convite Cancelado'
-    status = Column("status", String(50), nullable=False, default="Esperando Check In")
+    status = Column("status", String(50), nullable=False, default="Esperando Check-In")
     description = Column("description", String(1000), nullable=True)
     token = Column("token", String(64), nullable=False, unique=True, index=True,
                    default=lambda: secrets.token_urlsafe(24))

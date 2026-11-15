@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from building.apartment.routes import admin_apartment_router
+from building.category.routes import admin_category_router
 from building.check_in_out.member.routes import admin_member_checkInOut_router
 from building.check_in_out.ordinary_visitor.routes import admin_ordinary_visitor_router
 from building.check_in_out.visitor.routes import admin_visitor_checkInOut_router
@@ -13,3 +14,4 @@ building_router.include_router(admin_member_checkInOut_router)
 building_router.include_router(admin_visitor_checkInOut_router)
 building_router.include_router(admin_historic_router)
 building_router.include_router(admin_ordinary_visitor_router)
+building_router.include_router(admin_category_router)

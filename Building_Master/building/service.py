@@ -50,7 +50,7 @@ class BuildingService:
 #     service = BuildingService(database)
 #     data = BuildingCreate(
 #          name=" Edifício JM",
-#          description="Edifício residencial localizado...",
+#          description="Edifício residential localizado...",
 #          status=True
 #     )
 #     build = service.create(data)

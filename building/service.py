@@ -49,7 +49,7 @@
 # #     service = BuildingService(database)
 # #     data = BuildingModel(
 # #          name=" Edifício JM",
-# #          description="Edifício residencial localizado...",
+# #          description="Edifício residential localizado...",
 # #          status=True
 # #     )
 # #     build = service.create(data)

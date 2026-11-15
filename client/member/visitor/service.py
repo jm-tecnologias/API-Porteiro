@@ -1,13 +1,8 @@
-from builtins import print
 
 from fastapi import HTTPException, status
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from building.apartment.model import ApartmentResponse
-from client.member.model import MemberResponse
-from client.member.visitor.VisitorMemberApartmentResponse import VisitorMemberApartmentResponse, \
-    VisitorMemberResponse
 from client.member.visitor.dao import VisitorDAO
 from client.member.visitor.model import VisitorResponse, VisitorModel
 from client.database.schemas import VisitorSchema
@@ -41,7 +36,7 @@ class VisitorService:
                                 detail='Was Not Possible To Add Data!')
 
     def scan_visitor(self, token: str) -> VisitorResponse:
-        vi = self.dao.find_by_token(token)
+        vi = self.dao.find_by_token(token[1:])
         return VisitorResponse(
             member_id=vi.member_id,
             name=vi.name,
@@ -58,51 +53,9 @@ class VisitorService:
             # visitor_check_historic=vi.visitor_check_historic
         )
 
-    def list_all(self, url_req: str) -> list[VisitorMemberResponse]:
-        data = self.dao.list_all()
-        lista = []
-        for vi, me in data:
-            lista.append(
-                VisitorMemberResponse(
-                    visitor=VisitorResponse(
-                        member_id=vi.member_id,
-                        name=vi.name,
-                        phone=vi.phone,
-                        visitor_date=vi.visitor_date,
-                        visitor_time=vi.visitor_time,
-                        status=vi.status,
-                        description=vi.description,
-                        id=vi.id,
-                        token=vi.token,
-                        barcode_url=(url_req.rstrip('/') + f"/media/qrcodes/V{vi.token}.png"),
-                        created_at=vi.created_at,
-                        updated_at=vi.updated_at,
-                        # visitor_check_historic=vi.visitor_check_historic
-                    ),
-                    member=MemberResponse(
-                        user_id=me.user_id,
-                        client_id=me.client_id,
-                        apartment_id=me.apartment_id,
-                        doc_id=me.doc_id,
-                        name=me.name,
-                        surname=me.surname,
-                        phone=me.phone,
-                        email=me.email,
-                        client_relationship=me.client_relationship,
-                        description=me.description,
-                        status=me.status,
-                        profile_pic_url=me.profile_pic_url,
-                        # barcode_url
-                        id=me.id,
-                        token=me.token,
-                        created_at=me.created_at,
-                        updated_at=me.updated_at,
-                        # visitors=me.visitors,
-                        # checkedStatus=me.checkedStatus
-                    )
-                )
-            )
-        return lista
+    def list_all(self) -> list[VisitorResponse]:
+        return self.dao.find_all()
+
 
 
 

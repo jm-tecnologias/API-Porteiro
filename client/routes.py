@@ -17,6 +17,7 @@ def get_service(database: Session = Depends(get_slave_database)) -> ClientServic
 async def create(model: ClientModel, service: ClientService = Depends(get_service),
                  # current_user=Depends(require_permission('CLIENT:CREATE'))
                  ) -> ClientResponse:
+    print('MODELO: ', model)
     return service.create(model)
 
 

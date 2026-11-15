@@ -26,8 +26,8 @@ class HistoricService:
             apartment_id=model.apartment_id,
             occupational_date=model.occupational_date,
             final_date=model.final_date,
-            description=model.description,
-            num_members=model.num_members
+            num_members=model.num_members,
+            price=model.price
         )
         try:
             return self.dao.create(new)
@@ -78,11 +78,10 @@ class HistoricService:
 #         user_id=1,
 #         apartment_id=1,
 #         occupational_date='2026-09-01',
-# final_date=model.final_date,
-# description='Segunda Ocupacao',
-# num_members=8
-# )
-# service.create(data)
+#         final_date='2026-09-01',
+#         num_members=8
+#     )
+#     service.create(data)
 # data_set = service.list_all()
 # print(data_set)
 # for historic, apartment in data_set:

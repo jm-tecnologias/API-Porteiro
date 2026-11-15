@@ -1,5 +1,3 @@
-from builtins import print
+token = 'Mdsfsd-dsf4dfs.sdf_SDfsf'
 
-model_id = 123
-code = f"RES-{model_id:013d}"
-print(code)
+print(token[1:])

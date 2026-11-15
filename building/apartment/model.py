@@ -14,6 +14,7 @@ class ApartmentModel(SchemaBase):
     description: Optional[str] = None
     occupation_state: Optional[str] = None
     building_id: Optional[int] = None
+    category_id: Optional[int] = None
     status: Optional[bool] = None
 
 

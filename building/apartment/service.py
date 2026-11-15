@@ -25,6 +25,7 @@ class ApartmentService:
             floor=ap.floor,
             number=ap.number,
             building_id=ap.building_id,
+            category_id=ap.category_id,
             description=ap.description,
             occupation_state=ap.occupation_state,
             type=ap.type,

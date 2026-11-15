@@ -5,7 +5,7 @@ from Building_Master.auth.user.model import LoginTokenResponse, UserCreate
 from Building_Master.auth.user.service import UserService
 from Building_Master.database.master_database import get_master_database
 
-user_router = APIRouter(prefix='/auth/user', tags=['Authentication'])
+user_router = APIRouter(prefix='/user', tags=['Authentication'])
 
 
 def get_service(database: Session = Depends(get_master_database)) -> UserService:

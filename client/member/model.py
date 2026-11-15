@@ -1,6 +1,8 @@
 from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field
+
+from client.member.vehicle.model import VehicleResponse
 from client.member.visitor.model import VisitorResponse
 
 
@@ -25,6 +27,7 @@ class MemberResponse(MemberModel):
     token: Optional[str] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
+    vehicles: list[VehicleResponse] = Field(default_factory=list)
     visitors: list[VisitorResponse] = Field(default_factory=list)
     model_config = ConfigDict(
         from_attributes=True

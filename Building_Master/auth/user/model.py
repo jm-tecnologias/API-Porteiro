@@ -3,9 +3,6 @@ from typing import Optional
 from datetime import date, datetime
 from pydantic import BaseModel, ConfigDict, Field
 
-# from Building_Master.rh.employee.model import EmployeeResponse
-
-
 # ============================================================
 # CONFIGURAÇÃO BASE
 # ============================================================
@@ -24,6 +21,7 @@ class UserCreate(SchemaBase):
     name: Optional[str] = None
     surname: Optional[str] = None
     flag: Optional[str] = None
+    role: Optional[str] = None
     member_id: Optional[int] = None
     building_id: Optional[int] = None
     description: Optional[str] = None
@@ -36,6 +34,7 @@ class UserUpdate(SchemaBase):
     name: Optional[str] = None
     surname: Optional[str] = None
     flag: Optional[str] = None
+    role: Optional[str] = None
     member_id: Optional[int] = None
     building_id: Optional[int] = None
     description: Optional[str] = None
@@ -48,6 +47,7 @@ class UserResponse(SchemaBase):
     name: str
     surname: str
     flag: str
+    role: str
     member_id: int
     building_id: int
     description: str

@@ -1,3 +1,4 @@
+from building.database.schemas.category_schema import CategorySchema
 from building.database.schemas.apartment_schema import ApartmentSchema
 from building.database.schemas.member_check_in_out_schema import MemberCheckInOutSchema
 from building.database.schemas.visitor_check_in_out_schema import VisitorCheckInOutSchema
