@@ -1,9 +1,10 @@
 from datetime import datetime
 from typing import Optional
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, computed_field, field_serializer
 
 from client.member.vehicle.model import VehicleResponse
 from client.member.visitor.model import VisitorResponse
+from utils.apiConfig import API_CONFIG
 
 
 class MemberModel(BaseModel):
@@ -19,7 +20,6 @@ class MemberModel(BaseModel):
     description: Optional[str] = None
     status: Optional[bool] = None
     profile_pic_url: Optional[str] = None
-    qrcode_url: Optional[str] = None
 
 
 class MemberResponse(MemberModel):
@@ -29,9 +29,20 @@ class MemberResponse(MemberModel):
     updated_at: Optional[datetime] = None
     vehicles: list[VehicleResponse] = Field(default_factory=list)
     visitors: list[VisitorResponse] = Field(default_factory=list)
+
     model_config = ConfigDict(
         from_attributes=True
     )
 
+    @field_serializer('profile_pic_url')
+    def serialize_profile_pic_url(self, value: Optional[str]) -> Optional[str]:
+        if value:
+            return f"{API_CONFIG['BASE_URL']}{value}"
+        return None
 
-
+    @computed_field
+    @property
+    def qrcode_url(self) -> Optional[str]:
+        if self.token:
+            return f"{API_CONFIG['BASE_URL']}/media/qrcodes/M{self.token}.png"
+        return None

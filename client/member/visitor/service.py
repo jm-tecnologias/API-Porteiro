@@ -56,22 +56,22 @@ class VisitorService:
                                 detail='Was Not Possible To Update Data!')
 
     def scan_visitor(self, token: str) -> VisitorResponse:
-        vi = self.dao.find_by_token(token[1:])
-        return VisitorResponse(
-            member_id=vi.member_id,
-            name=vi.name,
-            phone=vi.phone,
-            visitor_date=vi.visitor_date,
-            visitor_time=vi.visitor_time,
-            status=vi.status,
-            description=vi.description,
-            id=vi.id,
-            token=vi.token,
-            qrcode_url=(API_CONFIG['BASE_URL'] + f"/media/qrcodes/V{vi.token}.png"),
-            created_at=vi.created_at,
-            updated_at=vi.updated_at,
-            # visitor_check_historic=vi.visitor_check_historic
-        )
+        return self.dao.find_by_token(token[1:])
+        # return VisitorResponse(
+        #     member_id=vi.member_id,
+        #     name=vi.name,
+        #     phone=vi.phone,
+        #     visitor_date=vi.visitor_date,
+        #     visitor_time=vi.visitor_time,
+        #     status=vi.status,
+        #     description=vi.description,
+        #     id=vi.id,
+        #     token=vi.token,
+        #     qrcode_url=(API_CONFIG['BASE_URL'] + f"/media/qrcodes/V{vi.token}.png"),
+        #     created_at=vi.created_at,
+        #     updated_at=vi.updated_at,
+        #     # visitor_check_historic=vi.visitor_check_historic
+        # )
 
     def list_all(self) -> list[VisitorResponse]:
         return self.dao.find_all()
