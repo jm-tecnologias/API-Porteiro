@@ -35,6 +35,26 @@ class VisitorService:
             raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                                 detail='Was Not Possible To Add Data!')
 
+    def invite_cancellation(self, visitor_id: int, visitor_data: VisitorModel) -> VisitorResponse:
+        visitor = self.dao.find_by_id(visitor_id)
+
+        if not visitor:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='Visitor Not Found!')
+        elif visitor.status != 'Esperando Check-In':
+            raise HTTPException(status_code=status.HTTP_451_UNAVAILABLE_FOR_LEGAL_REASONS,
+                                detail='Invite is no longer available for changes!')
+        # Deve se verificar a data de visita tambem, porque o
+        # convite ja pode ter expirado e ai nao deve nem pode ser cancelado
+        data = visitor_data.model_dump(exclude_unset=True)
+        for field, value in data.items():
+            setattr(visitor, field, value)
+        try:
+            return self.dao.update(visitor)
+        except SQLAlchemyError:
+            self.dao.rollback()
+            raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                                detail='Was Not Possible To Update Data!')
+
     def scan_visitor(self, token: str) -> VisitorResponse:
         vi = self.dao.find_by_token(token[1:])
         return VisitorResponse(

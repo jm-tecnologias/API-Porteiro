@@ -18,6 +18,13 @@ async def create(model: VisitorModel, service: VisitorService = Depends(get_serv
     return service.create(model)
 
 
+@admin_visitor_router.patch('/update/{visitor_id}', response_model=VisitorResponse, status_code=status.HTTP_200_OK)
+async def invite_cancellation(visitor_id: int, model: VisitorModel, service: VisitorService = Depends(get_service),
+                              # current_user=Depends(require_permission('MEMBER:UPDATE'))
+                              ) -> VisitorResponse:
+    return service.invite_cancellation(visitor_id, model)
+
+
 # ==============================
 # scan visitor for portaria
 # ==============================
