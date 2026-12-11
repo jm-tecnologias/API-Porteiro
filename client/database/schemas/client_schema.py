@@ -23,12 +23,7 @@ class ClientSchema(Base):
         order_by="MemberSchema.id.asc()",
         cascade="all, delete-orphan",
     )
-    vehicles = relationship(
-        "VehicleSchema",
-        back_populates="client",
-        order_by="VehicleSchema.id.asc()",
-        cascade="all, delete-orphan",
-    )
+
 
     def __init__(self, user_id: int, surname: str, num_members: int | 1,  description: str | None, building_id: int):
         self.user_id = user_id

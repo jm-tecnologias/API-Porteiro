@@ -5,7 +5,7 @@ from Building_Master.database.base import Base
 
 
 class BuildingDatabasesSchema(Base):
-    __tablename__ = 'building_databases'
+    __tablename__ = 'building_database'
     # __table_args__ = {
     #     "schema": "master_building",
     # }
@@ -15,7 +15,6 @@ class BuildingDatabasesSchema(Base):
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
 
-    def __init__(self, building_id: int, database_name: str, connection_config_id: int):
+    def __init__(self, building_id: int, database_name: str):
         self.building_id = building_id
         self.database_name = database_name
-        self.connection_config_id = connection_config_id

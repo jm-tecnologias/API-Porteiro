@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from Building_Master.building.contact.model import ContactResponse, ContactCreate, ContactUpdate
 from Building_Master.building.contact.service import ContactService
-from Building_Master.database.master_database import get_master_database
+from Building_Master.connection_access.master_database import get_master_database
 
 # from building.auth.user.employee.permissions import require_permission
 

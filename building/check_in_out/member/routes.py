@@ -1,10 +1,10 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
-from Building_Master.auth.user.permissions import require_permission
+from Building_Master.user.permissions import require_permission
 from building.check_in_out.member.model import MemberCheckInOutResponse, MemberCheckInOutModel
 from building.check_in_out.member.service import MemberCheckInOutService
-from Building_Master.database.tenant_database import get_slave_database
+from Building_Master.connection_access.tenant_database import get_slave_database
 
 admin_member_checkInOut_router = APIRouter(prefix='/member/check-in-out',
                                            tags=['Member Check In-Out'])

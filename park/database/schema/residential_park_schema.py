@@ -67,7 +67,7 @@ class VehicleParkingSpace(Base):
 class VehicleCheckInOut(Base):
     __tablename__ = 'vehicle_check_in_out'
     vehicle_id = Column("vehicle_id", Integer, nullable=False, primary_key=True)
-    state = Column("state", String(20), nullable=False, default='Check In')  # Check Out
+    state = Column("state", String(20), nullable=False, default='Check-in')  # Check Out
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now, primary_key=True)
 
     def __init__(self, vehicle_id: int, state: str):

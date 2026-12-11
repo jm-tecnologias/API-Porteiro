@@ -2,7 +2,6 @@ from fastapi import HTTPException, status
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from Building_Master.database.master_database import MasterSessionLocal
 from building.apartment.dao import ApartmentDAO
 from building.apartment.model import ApartmentResponse, ApartmentModel
 # from building.dao import BuildingDAO
@@ -28,7 +27,6 @@ class ApartmentService:
             category_id=ap.category_id,
             description=ap.description,
             occupation_state=ap.occupation_state,
-            type=ap.type,
         )
         try:
             return self.dao.create(new)

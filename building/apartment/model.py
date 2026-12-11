@@ -10,7 +10,6 @@ class SchemaBase(BaseModel):
 class ApartmentModel(SchemaBase):
     floor: Optional[str] = None
     number: Optional[str] = None
-    type: Optional[str] = None
     description: Optional[str] = None
     occupation_state: Optional[str] = None
     building_id: Optional[int] = None

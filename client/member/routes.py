@@ -1,17 +1,27 @@
+import redis
 from fastapi import APIRouter, Depends, status, Request, UploadFile, File, HTTPException, Header
+from pydantic import TypeAdapter
+from redis.asyncio import Redis
 from sqlalchemy.orm import Session
 
+from Building_Master.connection_access.tenant_access import get_authorized_database_name
 # from building.auth.user.employee.permissions import require_permission
 from client.member.model import MemberResponse, MemberModel
 from client.member.service import MemberService
-from Building_Master.database.tenant_database import get_slave_database
+from Building_Master.connection_access.tenant_database import get_slave_database, get_tenant_session_factory
 # ==================================
 from pathlib import Path
 from uuid import uuid4
 from utils.apiConfig import API_CONFIG
+from utils.redis_client import get_redis
+
 # ==================================
 
 admin_member_router = APIRouter(prefix='/member', tags=['Members'])
+
+MEMBERS_LIST_CACHE_KEY = 'members'
+CACHE_TTL_SECONDS = 3600
+members_list_adapter = TypeAdapter(list[MemberResponse])
 
 
 def get_service(database: Session = Depends(get_slave_database)) -> MemberService:
@@ -33,10 +43,29 @@ async def update(member_id: int, model: MemberModel, service: MemberService = De
 
 
 @admin_member_router.get('/list', response_model=list[MemberResponse], status_code=status.HTTP_200_OK)
-async def list_all_visitors(service: MemberService = Depends(get_service),
-                            # current_user=Depends(require_permission('VISITOR:READ'))
-                            ) -> list[MemberResponse]:
-    return service.list_all()
+async def list_all_members(
+        database_name: str = Depends(get_authorized_database_name),
+        cache: Redis = Depends(get_redis)
+        # current_user=Depends(require_permission('MEMBER:READ'))
+        ) -> list[MemberResponse]:
+    cache_key = f"members:{database_name}"
+    cached_raw = await cache.get(cache_key)
+    if cached_raw is not None:
+        return members_list_adapter.validate_json(cached_raw)
+
+    factory = get_tenant_session_factory(database_name)
+    db = factory()
+    try:
+        service = MemberService(db)
+        members_orm = service.list_all()
+        member_response = members_list_adapter.validate_python(
+            members_orm, from_attributes=True
+        )
+        serialized = members_list_adapter.dump_json(member_response)
+        await cache.set(cache_key, serialized, ex=CACHE_TTL_SECONDS)
+        return member_response
+    finally:
+        db.close()
 
 
 @admin_member_router.get('/get/members/{client_id}', response_model=list[MemberResponse],
@@ -62,7 +91,6 @@ async def find_member_by_id(member_id: int, service: MemberService = Depends(get
                             # current_user=Depends(require_permission('MEMBER:READ'))
                             ) -> MemberResponse:
     return service.find_member_by_id(member_id)
-
 
 
 # ==============================

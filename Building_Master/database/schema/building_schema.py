@@ -14,11 +14,13 @@ class BuildingSchema(Base):
     name = Column("name", String(30), nullable=False)
     description = Column("description", String(1000), nullable=True)
     is_active = Column("is_active", Boolean, default=True)
+    plan_id = Column("plan_id", Integer, ForeignKey("plane.id"), nullable=False)
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
     address = relationship(
         "AddressSchema",
         back_populates="building",
+        uselist=False,
         order_by="AddressSchema.id.asc()",
         cascade="all, delete-orphan",
     )
@@ -28,6 +30,10 @@ class BuildingSchema(Base):
         order_by="ContactSchema.id.asc()",
         cascade="all, delete-orphan",
     )
+    # plan = relationship(
+    #     "PlanSchema",
+    #     back_populates="buildings",
+    # )
 
     def __init__(self, name: str, description: str | None):
         self.name = name
@@ -65,7 +71,7 @@ class AddressSchema(Base):
     neighborhood = Column("neighborhood", String(100), nullable=True)
     avenue = Column("avenue", String(100), nullable=True)
     number = Column("number", String(60), nullable=True)
-    building_id = Column("building_id", Integer, ForeignKey("building.id"), nullable=False)
+    building_id = Column("building_id", Integer, ForeignKey("building.id"), nullable=False, unique=True)
     is_active = Column("is_active", Boolean, nullable=False, default=True)
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)

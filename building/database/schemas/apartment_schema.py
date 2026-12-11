@@ -11,7 +11,6 @@ class ApartmentSchema(Base):
     id = Column(Integer, primary_key=True, autoincrement=True)
     floor = Column("floor", String(6), nullable=True)
     number = Column("number", String(6), nullable=False)
-    type = Column("type", String(30), nullable=True)
     description = Column("description", String(1000), nullable=True)
     building_id = Column("building_id", Integer, nullable=False)
     category_id = Column(Integer, ForeignKey("category.id"), nullable=False,)
@@ -20,11 +19,10 @@ class ApartmentSchema(Base):
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
 
-    def __init__(self, floor: str, number: str, type: str, description: str | None,
+    def __init__(self, floor: str, number: str, description: str | None,
                  occupation_state: str, building_id: int, category_id: int):
         self.floor = floor
         self.number = number
-        self.type = type
         self.occupation_state = occupation_state
         self.description = description
         self.building_id = building_id

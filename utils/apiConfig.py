@@ -1,3 +1,5 @@
+from utils.config import settings
+
 API_CONFIG = {
-    'BASE_URL': 'http://192.168.0.181:80'
+    "BASE_URL": settings.API_BASE_URL
 }

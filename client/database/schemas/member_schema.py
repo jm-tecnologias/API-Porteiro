@@ -29,12 +29,12 @@ class MemberSchema(Base):
         "ClientSchema",
         back_populates="members",
     )
-    # checkedStatus = relationship(
-    #     "MemberCheckInOutSchema",
-    #     back_populates="member",
-    #     order_by="MemberCheckInOutSchema.created_at.desc()",
-    #     cascade="all, delete-orphan",
-    # )
+    vehicles = relationship(
+        "VehicleSchema",
+        back_populates="member",
+        order_by="VehicleSchema.id.asc()",
+        cascade="all, delete-orphan",
+    )
     visitors = relationship(
         "VisitorSchema",
         back_populates="member",

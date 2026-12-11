@@ -3,8 +3,8 @@ from datetime import datetime
 from sqlalchemy import Column, Integer, DateTime, ForeignKey, Boolean
 
 
-class UserBuildingsSchema(Base):
-    __tablename__ = 'user_buildings'
+class UserBuildingSchema(Base):
+    __tablename__ = 'user_building'
     user_id = Column(Integer, ForeignKey("user.id"), primary_key=True, nullable=False)
     building_id = Column(Integer, ForeignKey("building.id"), primary_key=True, nullable=False)
     is_active = Column("is_active", Boolean, nullable=False, default=True)

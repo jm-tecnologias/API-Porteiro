@@ -1,10 +1,10 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
-from Building_Master.auth.user.permissions import require_permission
+from Building_Master.user.permissions import require_permission
 from building.occupational_historic.model import HistoricResponse, HistoricApartmentResponse, HistoricModel
 from building.occupational_historic.service import HistoricService
-from Building_Master.database.tenant_database import get_slave_database
+from Building_Master.connection_access.tenant_database import get_slave_database
 
 admin_historic_router = APIRouter(prefix='/historic', tags=['Histories'])
 

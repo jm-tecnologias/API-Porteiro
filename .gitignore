@@ -3,3 +3,11 @@
 __pycache__/
 env/
 media/
+.env
+.env.development
+.env.production
+.env.development/
+.env.production/
+*.py[cod]
+venv/
+.venv/

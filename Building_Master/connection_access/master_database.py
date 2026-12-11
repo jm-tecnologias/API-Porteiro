@@ -1,22 +1,25 @@
-import os
-from dotenv import load_dotenv
-from typing import Generator
+from utils.config import settings
 
+from typing import Generator
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, Session
+from sqlalchemy.orm import Session, sessionmaker
 
 from Building_Master.database.base import Base
 
-load_dotenv()
-MASTER_DATABASE_URL = str(os.getenv("MASTER_DATABASE_URL"))
+MASTER_DATABASE_URL = settings.MASTER_DATABASE_URL
+if not MASTER_DATABASE_URL:
+    raise RuntimeError("MASTER_DATABASE_URL não está configurada.")
 
 master_engine = create_engine(
-    MASTER_DATABASE_URL,
-    echo=True,
+    settings.MASTER_DATABASE_URL,
+    echo=settings.DEBUG,
     pool_pre_ping=True,
-    pool_size=10,
-    max_overflow=15,
+    pool_size=60 if settings.IS_PRODUCTION else 10,
+    max_overflow=60 if settings.IS_PRODUCTION else 10,
+    pool_timeout=20,
+    pool_recycle=1800,
 )
+
 
 MasterSessionLocal = sessionmaker(
     bind=master_engine,
@@ -35,15 +38,9 @@ def get_master_database() -> Generator[Session, None, None]:
 
 
 def create_database_tables() -> None:
-    """
-    Importa os modelos e cria as tabelas registadas.
-    """
     from Building_Master.database import models
-    print(
-        "Tabelas registadas:",
-        list(Base.metadata.tables.keys())
-    )
-
+    print("Ambiente:", settings.APP_ENV)
+    print("Tabelas registadas:", list(Base.metadata.tables.keys()))
     Base.metadata.create_all(bind=master_engine)
-
     print("Tabelas criadas/verificadas com sucesso.")
+

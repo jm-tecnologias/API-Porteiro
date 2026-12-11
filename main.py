@@ -1,9 +1,10 @@
+from utils.config import settings
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.cors import CORSMiddleware
 
-from Building_Master.database.master_database import create_database_tables
+from Building_Master.connection_access.master_database import create_database_tables
 from Building_Master.main import master_router
 from building.main import building_router
 from client.main import client_router
@@ -16,7 +17,14 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Building-Management", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Building-Management",
+              version="1.0.0",
+              lifespan=lifespan,
+              debug=settings.DEBUG,
+              docs_url="/docs" if settings.IS_DEVELOPMENT else None,
+              redoc_url="/redoc" if settings.IS_DEVELOPMENT else None,
+              openapi_url="/openapi.json" if settings.IS_DEVELOPMENT else None
+              )
 
 # para disponivilizar as imagens de codigo de barras
 app.mount('/media',
@@ -29,7 +37,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 @app.get("/")
 def root():
