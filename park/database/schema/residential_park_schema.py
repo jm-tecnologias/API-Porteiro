@@ -43,12 +43,11 @@ class ResidentialParkingSpaceSchema(Base):
         back_populates="parking_spaces",
     )
 
-    def __init__(self, floor: str, number: str, type: str, occupation_state: str, residential_park_id: int):
+    def __init__(self, floor: str, number: str, type: str, residential_car_park_id: int):
         self.floor = floor
         self.number = number
         self.type = type
-        self.occupation_state = occupation_state
-        self.residential_park_id = residential_park_id
+        self.residential_car_park_id = residential_car_park_id
 
 
 class VehicleParkingSpace(Base):
@@ -59,8 +58,8 @@ class VehicleParkingSpace(Base):
     created_at = Column("created_at", DateTime, nullable=False, default=datetime.now, primary_key=True)
     updated_at = Column("updated_at", DateTime, nullable=False, default=datetime.now, onupdate=datetime.now)
 
-    def __init__(self, park_id: int, vehicle_id: int):
-        self.park_id = park_id
+    def __init__(self, residential_parking_space_id: int, vehicle_id: int):
+        self.residential_parking_space_id = residential_parking_space_id
         self.vehicle_id = vehicle_id
 
 
