@@ -2,7 +2,7 @@
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, DateTime, Boolean, Numeric
 
-from building.database.base import Base
+from utils.base import Base
 
 
 class CategorySchema(Base):

@@ -2,7 +2,7 @@ from datetime import datetime, date, time
 from sqlalchemy import Column, Integer, String, DateTime, Date, Time, Boolean, ForeignKey, Numeric
 from sqlalchemy.orm import relationship
 
-from building.database.base import Base
+from utils.base import Base
 
 
 # from park.database.base import Base

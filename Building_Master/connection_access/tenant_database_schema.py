@@ -1,5 +1,5 @@
 
-from building.database.base import Base as BuildingBase
+from utils.base  import Base as BuildingBase
 
 # Importar os modelos para que sejam registados em Base.metadata.
 from client.database import models
