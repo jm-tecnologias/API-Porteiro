@@ -95,8 +95,21 @@ def validate_tenant_schema(database_name: str, engine: Engine) -> None:
     if missing_tables:
         raise RuntimeError(f"Tabelas não registadas nos metadados: {missing_tables}")
 
+    tables = [
+        metadata.tables[name]
+        for name in table_names
+    ]
+
     with engine.connect() as connection:
         current_database = connection.execute(text("SELECT DATABASE()")).scalar_one_or_none()
 
     if current_database != database_name:
         raise RuntimeError(f"Base de dados inesperada: {current_database}")
+
+    metadata.create_all(
+        bind=engine,
+        tables=tables,
+        checkfirst=True,
+    )
+
+    print(f"Tabelas verificadas/criadas em {database_name}.")
