@@ -2,7 +2,7 @@ from datetime import datetime
 from sqlalchemy import Column, Integer, String, DateTime, Boolean, ForeignKey
 from sqlalchemy.orm import relationship
 
-from park.database.base import Base
+from building.database.base import Base
 
 
 class ResidentialCarParkSchema(Base):

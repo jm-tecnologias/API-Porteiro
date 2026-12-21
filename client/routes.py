@@ -1,4 +1,3 @@
-import redis
 from fastapi import APIRouter, Depends, status
 from pydantic import TypeAdapter
 from redis.asyncio import Redis

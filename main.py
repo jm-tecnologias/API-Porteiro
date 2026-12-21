@@ -1,3 +1,4 @@
+from park.main import residential_park_router
 from utils.config import settings
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
@@ -47,3 +48,4 @@ def root():
 app.include_router(master_router)
 app.include_router(client_router)
 app.include_router(building_router)
+app.include_router(residential_park_router)

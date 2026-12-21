@@ -18,6 +18,20 @@ use building_jat;
 
 
 
+-- DROP DATABASE buildin_JAT;
+CREATE DATABASE parking_residential_jat CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+use parking_residential_jat;
+-- drop USER 'salve_building_user'@'localhost';
+CREATE USER 'salve_building_user'@'localhost' IDENTIFIED BY 'Informatico_12';
+GRANT ALL PRIVILEGES ON parking_residential_jat.* TO 'salve_building_user'@'localhost';
+FLUSH PRIVILEGES;
+
+
+SELECT user, host, plugin
+FROM mysql.user;
+
+
+
 
 SHOW STATUS LIKE 'Threads_connected'; -- 'Threads_connected', '24'
 SHOW STATUS LIKE 'Threads_running'; -- 'Threads_running', '2'

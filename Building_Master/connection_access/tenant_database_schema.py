@@ -1,6 +1,5 @@
 
 from building.database.base import Base as BuildingBase
-from park.database.base import Base as ParkingBase
 
 # Importar os modelos para que sejam registados em Base.metadata.
 from client.database import models
@@ -9,7 +8,7 @@ from park.database import models
 
 TENANT_TABLES = {
     "parking_residential_jat": {
-        "metadata": ParkingBase.metadata,
+        "metadata": BuildingBase.metadata,
         "tables": [
             "residential_car_park",
             "residential_parking_space",
