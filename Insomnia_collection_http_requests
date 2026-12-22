@@ -1,0 +1,868 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Scratch Pad
+meta:
+  id: wrk_scratchpad
+  created: 1788560065421
+  modified: 1788560065421
+  description: ""
+collection:
+  - name: PorteiroAPI
+    meta:
+      id: fld_33b37ef45bdb46a7af98b5b32b852d6f
+      created: 1788787778998
+      modified: 1788787778998
+      sortKey: -1788787778998
+      description: ""
+    children:
+      - name: Building_Master
+        meta:
+          id: fld_a7398edc0f81438f8fa5771cb959edc4
+          created: 1793181209775
+          modified: 1793181209775
+          sortKey: -1793181209775
+          description: ""
+        children:
+          - name: building_router
+            meta:
+              id: fld_93ddca6e360e48c5b718f842b28226d3
+              created: 1793182350676
+              modified: 1793182376785
+              sortKey: -1793182350676
+              description: ""
+            children:
+              - url: http://172.22.80.150:80/master/building/get/1
+                name: get
+                meta:
+                  id: req_ff8b6070cb754e4693ce522ebd696b7f
+                  created: 1793167440272
+                  modified: 1795429224324
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793182354401
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5NTQ0NDk4MCwiaWF0IjoxNzk1NDI2OTgwfQ.AbviqgJFVEc_0YqsD_rKn22ScID7a3VLRLK6uagNduU
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+          - name: auth
+            meta:
+              id: fld_c6feb601e214446a8c7e81410d517f3e
+              created: 1793182397578
+              modified: 1793182397578
+              sortKey: -1793182397578
+              description: ""
+            children:
+              - name: user
+                meta:
+                  id: fld_5a2192ddf8c146a1bd83b50a07256cf5
+                  created: 1793182449509
+                  modified: 1793182449509
+                  sortKey: -1793182449509
+                  description: ""
+                children:
+                  - name: employee
+                    meta:
+                      id: fld_ae11f927ac904461a58a771af98677d4
+                      created: 1793182467727
+                      modified: 1793182467727
+                      sortKey: -1793182467727
+                      description: ""
+                    children:
+                      - url: http://127.0.0.1:8000/master/user/login
+                        name: login
+                        meta:
+                          id: req_a3b7e1af7b514a87879d232a9e458ae7
+                          created: 1792662537295
+                          modified: 1797584389702
+                          isPrivate: false
+                          description: ""
+                          sortKey: -1793182471480
+                        method: POST
+                        body:
+                          mimeType: application/json
+                          text: |-
+                            {
+                            	"username":"JAT",
+                            	"password":"Informatico@12"
+                            }
+                        headers:
+                          - name: Content-Type
+                            value: application/json
+                        settings:
+                          renderRequestBody: true
+                          encodeUrl: true
+                          followRedirects: global
+                          cookies:
+                            send: true
+                            store: true
+                          rebuildPath: true
+      - name: building
+        meta:
+          id: fld_6ee6578a09a341bcb2223a4589262be1
+          created: 1793181301176
+          modified: 1793181301176
+          sortKey: -1793181301176
+          description: ""
+        children:
+          - name: admin_apartment_router
+            meta:
+              id: fld_266a7767088e49e7a47bc6f4ea6b7be7
+              created: 1793182213366
+              modified: 1793182234509
+              sortKey: -1793182213366
+              description: ""
+            children:
+              - url: http://127.0.0.1:8000/api/apartment/list?database_name=building
+                name: list
+                meta:
+                  id: req_ed6ecf5f077e4a8c9b7ed08ba6e1462b
+                  created: 1793137694732
+                  modified: 1793186086211
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793182261060
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5MzE4NzQ5NSwiaWF0IjoxNzkzMTg1Njk1fQ.5_JwhzCiu_iwbkr41y2eXQApgz3fNqjbuD6xEnArroc
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://127.0.0.1:8000/api/apartment/create?database_name=building
+                name: create
+                meta:
+                  id: req_a31f8efc921249f1af6c3d587921bf13
+                  created: 1793184923445
+                  modified: 1793186380752
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793184923445
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: >-
+                    {
+                    	"floor":"20",
+                    	"number":"A1",
+                    	"type":"T4",
+                    	"description":"Apartamento tipo 4 - Familia. todos quartos Suite, duas varandas, cozinha e copa. Sala de Jantar e de estar, um escritorio geral e um junto ao quarto principal",
+                    	"building_id":1
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5MzE4NjEwMywiaWF0IjoxNzkzMTg0MzAzfQ.1vNZw_238geUmbWDAz1zVh_5K6FXwZNBGAt2HxHOdAg
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://127.0.0.1:8000/api/apartment/get/1?database_name=building
+                name: get
+                meta:
+                  id: req_89c829a62f4d439d8ab0c90899b0b8a2
+                  created: 1793208021566
+                  modified: 1793307590887
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793181988656
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5MzMwNzMxMiwiaWF0IjoxNzkzMzA1NTEyfQ.AbnFH2HwDqh0Cek-4AyNAF7Jjmh9-zy7uO7B18O0w_g
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+          - name: admin_historic_router
+            meta:
+              id: fld_9041950af5b447c088933bcdd3dcf43c
+              created: 1793307587016
+              modified: 1793307587016
+              sortKey: -1793307587016
+              description: ""
+            children:
+              - url: http://127.0.0.1:8000/api/historic/list-all/1?database_name=building
+                name: get
+                meta:
+                  id: req_08773574c2054ac38be90851caa0beb1
+                  created: 1793307604378
+                  modified: 1794346361198
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793307608758
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5NDM2NDM0MCwiaWF0IjoxNzk0MzQ2MzQwfQ.Ha6AGVNbQbzMC0WPFxKvCnv1mGQWkZQ1PnCXAYCI3us
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://127.0.0.1:8000/api/historic/create?database_name=building
+                name: create
+                meta:
+                  id: req_fedad6c809a943948919cae3a0b12953
+                  created: 1794346410426
+                  modified: 1794346595921
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793246266101.5
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                    	"client_id": 1,
+                    	"user_id": 1,
+                    	"apartment_id": 1,
+                    	"occupational_date": "2026-11-10",
+                    	"num_members": 3,
+                    	"final_date": "2026-11-30"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5NDM2NDM0MCwiaWF0IjoxNzk0MzQ2MzQwfQ.Ha6AGVNbQbzMC0WPFxKvCnv1mGQWkZQ1PnCXAYCI3us
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+          - name: admin_apartment_router
+            meta:
+              id: fld_fea3d6525c4b48ccb35a758c450514a1
+              created: 1793527866120
+              modified: 1793527866120
+              sortKey: -1793527866120
+              description: ""
+            children:
+              - url: http://127.0.0.1:8000/api/apartment/list?database_name=building
+                name: list
+                meta:
+                  id: req_9e27e27635844c3b85cdf04bcdee3501
+                  created: 1793527876941
+                  modified: 1795360415183
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793527880413
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5NTM3ODM5NiwiaWF0IjoxNzk1MzYwMzk2fQ.94WLYxBjmeegcTGUo-COSjgoNHwiNMfxVyz2D3s3JLM
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://127.0.0.1:8000/api/apartment/get-apartment/1?database_name=building
+                name: get_apartment
+                meta:
+                  id: req_8521c00d86e14e62959b2ce3a417908e
+                  created: 1793539065266
+                  modified: 1795454860494
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793417744585.5
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5MzU0MTQyMiwiaWF0IjoxNzkzNTM5NjIyfQ.5XJt9-Sv9eAhq-ynrB3foY9skE0njgtj_Qx6Dc4bmsM
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://127.0.0.1:8000/api/apartment/create?database_name=building
+                name: create
+                meta:
+                  id: req_3680500702fc4191885fbb179fc07507
+                  created: 1795454723628
+                  modified: 1795455183092
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793362676671.75
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                    	"floor":1,
+                    	"number":"20A",
+                      "building_id":1,
+                    	"category_id":1,
+                    	"description":"Teste de resposta 403",
+                    	"occupation_state":"Livre"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5NTQ3Mjc1MiwiaWF0IjoxNzk1NDU0NzUyfQ.RgT53UKitf-uJzdFytwV0gLl9CE-5PQFfaunToMcqRo
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+          - name: admin_member_checkInOut_router
+            meta:
+              id: fld_2e88d7bc90d64203a90b316ec00e881b
+              created: 1793554932090
+              modified: 1793554932090
+              sortKey: -1793554932090
+              description: ""
+            children:
+              - url: http://127.0.0.1:8000/api/check-in-out/get/9?database_name=building
+                name: get
+                meta:
+                  id: req_753d3dba1f6143b7ab010d1ca75adf3e
+                  created: 1793554936226
+                  modified: 1793558701546
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793554936226
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5MzU1Njk0MCwiaWF0IjoxNzkzNTU1MTQwfQ.P5Sxst5bEB9w3ukuqQpCZND5MfYIHR9nxeT0ouPvVw8
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+          - name: admin_category_router
+            meta:
+              id: fld_ed467fc645a54addab87597d5acd07e6
+              created: 1794589454047
+              modified: 1794589454047
+              sortKey: -1793417726568
+              description: ""
+            children:
+              - url: http://127.0.0.1:8000/api/category/get/13?database_name=building
+                name: get_apartment
+                meta:
+                  id: req_38940e4470c94879b1ee9ce18d932d9a
+                  created: 1794589454047
+                  modified: 1794592961350
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793417744585.5
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5NDYwNzQ4MywiaWF0IjoxNzk0NTg5NDgzfQ.6g8JL_M424jrFzc3PHnksRBfrQKO6-LiKaMT7jXfvTw
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://127.0.0.1:8000/api/category/list?database_name=building
+                name: list
+                meta:
+                  id: req_6f955bdeac844230982d413ad58e7e8a
+                  created: 1794589454047
+                  modified: 1795360846722
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793527880413
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5NTM3ODM5NiwiaWF0IjoxNzk1MzYwMzk2fQ.94WLYxBjmeegcTGUo-COSjgoNHwiNMfxVyz2D3s3JLM
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+      - name: client
+        meta:
+          id: fld_67cbfaf94d7a4d0f8661b35b8856387e
+          created: 1793181310536
+          modified: 1793181310536
+          sortKey: -1793181310536
+          description: ""
+        children:
+          - name: admin_client_router
+            meta:
+              id: fld_6060279418834d819457ad85ce8f8379
+              created: 1793181664185
+              modified: 1793181664185
+              sortKey: -1793181664185
+              description: ""
+            children:
+              - url: http://127.0.0.1:8000/api/client/list?database_name=building
+                name: "list "
+                meta:
+                  id: req_82067e79c2eb43a29b8cd461c07153c2
+                  created: 1792669285967
+                  modified: 1797880302740
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793181670394
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5NzYwMjM5MSwiaWF0IjoxNzk3NTg0MzkxfQ.Ulxt6TdWprallv9Zp_najGkG9aB6kxYqmNmD2OmGfSY
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://127.0.0.1:8000/api/client/create?database_name=client
+                name: create
+                meta:
+                  id: req_3a88b7435c5142ceaeb51a3f2fba510d
+                  created: 1793181700432
+                  modified: 1793532469140
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793181700432
+                method: GET
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: ""
+                name: update
+                meta:
+                  id: req_452d62c5dc974a5c9b0236e3b0f1ab6a
+                  created: 1793181716252
+                  modified: 1793532443350
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793181716252
+                method: GET
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+          - name: admin_member_router
+            meta:
+              id: fld_33c5c71efd294ed38785017e926a05ec
+              created: 1793184058989
+              modified: 1793184058989
+              sortKey: -1793184058989
+              description: ""
+            children:
+              - url: http://127.0.0.1:8000/api/member/create?database_name=client
+                name: create
+                meta:
+                  id: req_65b4209c3a3243399fd30a9a03aa2283
+                  created: 1793184177692
+                  modified: 1793187362143
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793184177692
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                    	"user_id":1,
+                    	"client_id":1,
+                    	"doc_id":"110100692835M",
+                    	"apartment_id":1,
+                    	"name":"Amilcar",
+                    	"surname":"Mula",
+                    	"phone":"878201953",
+                    	"email":"email",
+                    	"client_relationship":"Filho",
+                    	"description":"Cliente membo de teste"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5MzE4ODM1NywiaWF0IjoxNzkzMTg2NTU3fQ.3gE7ZgBK0mnhJv8_BKLP51zdla9FFe1SgQkzKZ9gDis
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://127.0.0.1:8000/api/member/get-member/1?database_name=client
+                name: get_member
+                meta:
+                  id: req_6a98353a0f3b4474adb3befbf4582cb4
+                  created: 1793184187784
+                  modified: 1794320171796
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793183324586
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0IiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5Mzk2NzIzMywiaWF0IjoxNzkzOTY1NDMzfQ.pQACvl2mBP9io1E2jbtPUk2TiklZLFs8yW3CILMsoLc
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://127.0.0.1:8000/api/member/scan/MC9ZekHBFFp7mfkpdUdGUUsUfU34pU9A2?database_name=building
+                name: scan_member
+                meta:
+                  id: req_181bf0b6ee664d44b2009926a2685c3c
+                  created: 1793558716232
+                  modified: 1794474825219
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793182684756.5
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5NDQ5MDg1MywiaWF0IjoxNzk0NDcyODUzfQ.qEathM3CPP9noIv-hkTnmlSqXhPDIxLIXw6obSgJG3U
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://127.0.0.1:8000/api/member/update/1?database_name=client
+                name: update
+                meta:
+                  id: req_cf056a72509c47e2b9c406acc2296ca1
+                  created: 1793746734502
+                  modified: 1793747115111
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793183004671.25
+                method: PATCH
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                    	"phone":"841112223",
+                    	"email":"teste.ail.com",
+                    	"profile_pic_url":"/home.png"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0IiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5Mzc0ODYxNSwiaWF0IjoxNzkzNzQ2ODE1fQ.Wf5doguF3OCpycT5tYW24y5doO4Vyu2X7wFKpBSQAYs
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://127.0.0.1:8000/api/client/list?database_name=building
+                name: list
+                meta:
+                  id: req_29bc7b075edf42fb9721df416f5c5197
+                  created: 1794320179463
+                  modified: 1795361672806
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793183164628.625
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5NTM3ODM5NiwiaWF0IjoxNzk1MzYwMzk2fQ.94WLYxBjmeegcTGUo-COSjgoNHwiNMfxVyz2D3s3JLM
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+          - name: admin_visitor_router
+            meta:
+              id: fld_6b18a69334cc40e997368a9e026da349
+              created: 1793536255830
+              modified: 1793536255830
+              sortKey: -1793536255830
+              description: ""
+            children:
+              - url: http://127.0.0.1:8000/api/visitor/list?database_name=building
+                name: list
+                meta:
+                  id: req_824f9784af7c46a8a4b968ced3d8d501
+                  created: 1793536270016
+                  modified: 1795427019465
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793536270016
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5NTM3ODM5NiwiaWF0IjoxNzk1MzYwMzk2fQ.94WLYxBjmeegcTGUo-COSjgoNHwiNMfxVyz2D3s3JLM
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://127.0.0.1:8000/api/visitor/scan/7-UlCtffhvvyP4Gxqbc7lYbKCujOiK3c?database_name=client
+                name: scan_visitor
+                meta:
+                  id: req_8a77ed02ee0e4b0da65e5ae66f654489
+                  created: 1793537684569
+                  modified: 1793559164409
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793536270116
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5MzU2MDYyNCwiaWF0IjoxNzkzNTU4ODI0fQ.rhUTaW0v1Rr7ozlAVCbpIlhIvhhllrzBt3Mz-X9SJsg
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://127.0.0.1:8000/api/visitor/create?database_name=client
+                name: create
+                meta:
+                  id: req_b126fc0aa14147aba3da3a96aebfa551
+                  created: 1793776801706
+                  modified: 1793822487059
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793532075214.5
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                    	"member_id":1,
+                    	"name":"Teste Visita",
+                      "phone":"841236547",
+                      "visitor_date":"2026-11-04",
+                      "visitor_time":"15:30:00",
+                      "description":"Reuniao"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0IiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5Mzc3ODgwOCwiaWF0IjoxNzkzNzc3MDA4fQ.2xKs6tmCh3aT6PKIKVPmCCC3S0UO_3P5brf4xvpjxqc
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://127.0.0.1:8000/api/visitor/update/20?database_name=building
+                name: cancelInvite
+                meta:
+                  id: req_f90dbec0272d4f76aac4a4b11224bf30
+                  created: 1795095970104
+                  modified: 1795096227246
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1793534172615.25
+                method: PATCH
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                    	"status":"Convite Cancelado"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0IiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5NTExMzk0MywiaWF0IjoxNzk1MDk1OTQzfQ.w_PVNEU_SZZi1QrqAxV1MOnD7tQbrxz1bFBD1EHoU4k
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+      - name: park
+        meta:
+          id: fld_f597a729231446ee84b371fc96de8265
+          created: 1797919933211
+          modified: 1797919933211
+          sortKey: -1797919933211
+          description: ""
+        children:
+          - name: residential
+            meta:
+              id: fld_d4a826e8a49a4ca891b801c25f3f759b
+              created: 1797919943329
+              modified: 1797919943329
+              sortKey: -1797919943329
+              description: ""
+            children:
+              - url: http://127.0.0.1:8000/api/residential/park/list?database_name=parking
+                name: list
+                meta:
+                  id: req_0a602be326344599b162ae2d10e109b2
+                  created: 1797880052379
+                  modified: 1797919957290
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1797919947228
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer
+                      eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidHlwZSI6ImFjY2VzcyIsImV4cCI6MTc5NzkwMDUyOSwiaWF0IjoxNzk3ODgyNTI5fQ.BCuxzqO4_jR2b2uoAMiDAK_VMrCRtkoh4fJtbbeMzCY
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_99d30891da4bdcebc63947a8fc17f076de878684
+    created: 1788787697968
+    modified: 1788787697968
+environments:
+  name: Base Environment
+  meta:
+    id: env_99d30891da4bdcebc63947a8fc17f076de878684
+    created: 1788787697952
+    modified: 1788787697952
+    isPrivate: false

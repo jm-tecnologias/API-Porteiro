@@ -2,9 +2,9 @@
 from utils.base import Base
 
 # Importar os modelos para que sejam registados em Base.metadata.
-from client.database import models
-from building.database import models
-from park.database import models
+# from client.database import models
+# from building.database import models
+# from park.database import models
 
 TENANT_TABLES = {
     "parking_residential_jat": {

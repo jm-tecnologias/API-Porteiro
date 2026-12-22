@@ -18,15 +18,20 @@ def get_service(database: Session = Depends(get_slave_database)) -> ResidentialC
     return ResidentialCarParkService(database)
 
 
+@residential_car_park_router.get('/get/{building_id}', response_model=ResidentialCarParkResponse,
+                                 status_code=status.HTTP_200_OK)
+async def get_park(building_id: int,
+                   service: ResidentialCarParkService = Depends(get_service)) -> ResidentialCarParkResponse:
+    return service.get_park_by_building_id(building_id)
+
+
 @residential_car_park_router.get('/list', response_model=list[ResidentialCarParkResponse],
                                  status_code=status.HTTP_200_OK)
-# async def list_parks(service: ResidentialCarParkService = Depends(get_service)) -> list[ResidentialCarParkResponse]:
-#     return service.list_all()
 async def list_parks(
         database_name: str = Depends(get_authorized_database_name),
         cache: Redis = Depends(get_redis),
         # current_user=Depends(require_permission('APARTMENT:READ'))
-        ) -> list[ResidentialCarParkResponse]:
+) -> list[ResidentialCarParkResponse]:
     cache_key = f"park:{database_name}"
     cached_raw = await cache.get(cache_key)
     if cached_raw is not None:
