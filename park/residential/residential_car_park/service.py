@@ -28,3 +28,6 @@ class ResidentialCarParkService:
 
     def list_all(self) -> list[ResidentialCarParkResponse]:
         return self.dao.find_all()
+
+    def get_park_by_building_id(self, building_id: int) -> ResidentialCarParkResponse:
+        return self.dao.find_park_by_building_id(building_id)
