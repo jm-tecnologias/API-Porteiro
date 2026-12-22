@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from Building_Master.connection_access.tenant_database import get_slave_database, get_authorized_database_name, \
     get_tenant_session_factory
-from park.residential.residential_car_park.model import ResidentialCarParkResponse
+from park.residential.residential_car_park.model import ResidentialCarParkResponse, ResidentialCarParkCreate
 from park.residential.residential_car_park.service import ResidentialCarParkService
 from utils.redis_client import get_redis
 
@@ -16,6 +16,13 @@ residential_car_park_adapter = TypeAdapter(list[ResidentialCarParkResponse])
 
 def get_service(database: Session = Depends(get_slave_database)) -> ResidentialCarParkService:
     return ResidentialCarParkService(database)
+
+
+@residential_car_park_router.post('/create', response_model=ResidentialCarParkResponse,
+                                  status_code=status.HTTP_201_CREATED)
+async def create_park(model: ResidentialCarParkCreate,
+                      service: ResidentialCarParkService = Depends(get_service)) -> ResidentialCarParkResponse:
+    return service.create(model)
 
 
 @residential_car_park_router.get('/get/{building_id}', response_model=ResidentialCarParkResponse,
@@ -32,7 +39,7 @@ async def list_parks(
         cache: Redis = Depends(get_redis),
         # current_user=Depends(require_permission('APARTMENT:READ'))
 ) -> list[ResidentialCarParkResponse]:
-    cache_key = f"park:{database_name}"
+    cache_key = f"residential_park:{database_name}"
     cached_raw = await cache.get(cache_key)
     if cached_raw is not None:
         return residential_car_park_adapter.validate_json(cached_raw)

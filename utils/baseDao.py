@@ -51,6 +51,10 @@ class BaseDAO(Generic[T]):
         stmt = select(self.model).where(self.model.phone == obj_phone)
         return self.database.scalar(stmt)
 
+    def find_by_number(self, obj_number: str) -> T:
+        stmt = select(self.model).where(self.model.number == obj_number)
+        return self.database.scalar(stmt)
+
     def find_by_email(self, obj_email: str) -> T:
         stmt = select(self.model).where(self.model.email == obj_email)
         return self.database.scalar(stmt)

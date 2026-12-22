@@ -1,2 +1,2 @@
-from .residential_park_schema import (ResidentialCarParkSchema, ResidentialParkingSpaceSchema, VehicleParkingSpace, VehicleCheckInOut)
+from .residential_park_schema import (ResidentialCarParkSchema, ResidentialParkingSpaceSchema, VehicleParkingSpaceSchema, VehicleCheckInOutSchema)
 # from .commercial_park_schema import (CommercialCarParkSchema, CommercialParkingSpaceSchema, CommercialParkingSchema)

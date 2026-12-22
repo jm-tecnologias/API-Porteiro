@@ -32,7 +32,7 @@ class ResidentialParkingSpaceSchema(Base):
     id = Column(Integer, primary_key=True, autoincrement=True)
     floor = Column("floor", String(6), nullable=True)
     number = Column("number", String(6), nullable=False)
-    type = Column("type", String(7), nullable=True)  # VIP or Normal
+    type = Column("type", String(7), nullable=True, default='Normal')  # VIP or Normal
     state = Column("state", String(20), nullable=False, default='Livre')
     residential_car_park_id = Column("residential_car_park_id", Integer, ForeignKey('residential_car_park.id'), nullable=False)
     is_active = Column("is_active", Boolean, nullable=False, default=True)
@@ -50,7 +50,7 @@ class ResidentialParkingSpaceSchema(Base):
         self.residential_car_park_id = residential_car_park_id
 
 
-class VehicleParkingSpace(Base):
+class VehicleParkingSpaceSchema(Base):
     __tablename__ = 'vehicle_parking_space'
     residential_parking_space_id = Column("residential_parking_space_id", Integer, ForeignKey('residential_parking_space.id'), nullable=False, primary_key=True)
     vehicle_id = Column("vehicle_id", Integer, nullable=False, primary_key=True)
@@ -63,7 +63,7 @@ class VehicleParkingSpace(Base):
         self.vehicle_id = vehicle_id
 
 
-class VehicleCheckInOut(Base):
+class VehicleCheckInOutSchema(Base):
     __tablename__ = 'vehicle_check_in_out'
     vehicle_id = Column("vehicle_id", Integer, nullable=False, primary_key=True)
     state = Column("state", String(20), nullable=False, default='Check-in')  # Check Out
